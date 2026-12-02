@@ -142,7 +142,7 @@ export function pdfDelExpediente(modelo, { fotos = new Map(), adjuntos = [] } = 
   function pie(f, ancho) {
     const lineas = [];
     for (const r of renglones(f.titulo, ancho, 7.2, 'negrita')) lineas.push([r, 7.2, 'negrita', C.texto]);
-    const chicos = [`${f.hora} · registro ${f.registro}`, f.rumbo, f.gps];
+    const chicos = [`${f.hora} · registro ${f.registro}`, f.rumbo, f.gps, ...(f.sinReducir ? [f.sinReducir] : [])];
     for (const t of chicos) for (const r of renglones(t, ancho, 6.3)) lineas.push([r, 6.3, 'normal', C.suave]);
     lineas.push([`SHA-256 ${f.sha256.slice(0, Math.floor(ancho / (6 * 0.6)) - 9)}…`, 6, 'fija', C.suave]);
     if (f.revision) for (const r of renglones(f.revision, ancho, 6.3)) lineas.push([r, 6.3, 'normal', C.atencion]);

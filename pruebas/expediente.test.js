@@ -42,6 +42,10 @@ test('cada foto lleva lo que se selló con ella, en palabras', async () => {
   const sinNada = datosDeLaFoto({ ...registros[0], rumbo: null, gps: null });
   assert.equal(sinNada.rumbo, 'Sin brújula');
   assert.equal(sinNada.gps, 'Sin GPS');
+  // La foto de cerca de la huella, guardada sin reducir: el pie dice que se puede ampliar.
+  assert.equal(d.sinReducir, '', 'las de siempre miden 1.280 o menos');
+  const entera = datosDeLaFoto({ ...registros[0], foto: { ...registros[0].foto, ancho: 3840, alto: 2160 } });
+  assert.equal(entera.sinReducir, 'Sin reducir: 3840 × 2160 px. Se puede ampliar en el PDF.');
 });
 
 test('lo dicho antes de mover sale como dicho por la persona, y la sospecha no se vende como prueba', async () => {

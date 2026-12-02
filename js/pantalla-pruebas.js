@@ -57,6 +57,9 @@ export function iniciarPantallaPruebas(raiz, { reporte, lugar = () => null, relo
     // recalcular la lista sesenta veces por segundo no tiene sentido.
     guia: null,
     medidaComo: 'cinta',
+    // Quién puso el aviso de arriba ('guardar', 'camara' u 'otro') y si la cámara no abrió.
+    errorDe: null,
+    sinCamara: false,
   };
 
   const actual = () => estadoDeLasPruebas({ pruebas: estado.local, registros: reporte.registros(), lugar: lugar(), ahora: reloj() });
@@ -66,9 +69,12 @@ export function iniciarPantallaPruebas(raiz, { reporte, lugar = () => null, relo
     return r ? guiaDeLaFoto(r, estado.foto) : null;
   };
 
-  function avisarError(texto) {
+  // `de`: quién puso el aviso. Guardar bien solo borra el aviso de un guardado que falló, no el de la
+  // cámara: si no, al responder una pregunta desaparecería el porqué de que no haya botón de foto.
+  function avisarError(texto, de = 'otro') {
     $('#pruebas-error').textContent = texto;
     $('#pruebas-error').hidden = !texto;
+    estado.errorDe = texto ? de : null;
   }
 
   // Pinta ya y guarda en fila. Cada guardado lleva todo lo anotado: el último que llega gana.
@@ -83,8 +89,10 @@ export function iniciarPantallaPruebas(raiz, { reporte, lugar = () => null, relo
     const estas = estado.local;
     estado.cola = estado.cola
       .then(() => (id && reporte.reporte()?.id === id ? reporte.guardarDatos({ pruebas: estas }) : null))
-      .then(() => avisarError(''))
-      .catch((error) => avisarError(`No se pudo guardar en el teléfono (${detalle(error)}). Puedes seguir: lo de la pantalla vale.`));
+      .then(() => {
+        if (estado.errorDe === 'guardar') avisarError('');
+      })
+      .catch((error) => avisarError(`No se pudo guardar en el teléfono (${detalle(error)}). Puedes seguir: lo de la pantalla vale.`, 'guardar'));
   }
 
   // --- La cámara -----------------------------------------------------------------------------
@@ -238,6 +246,8 @@ export function iniciarPantallaPruebas(raiz, { reporte, lugar = () => null, relo
       return;
     }
     estado.renglon = clave;
+    if (estado.errorDe === 'camara') avisarError('');
+    estado.sinCamara = false;
     if (r.pantalla === 'testigos') return mostrarTestigos();
     estado.foto = r.siguienteFoto ?? 0;
     const permiso = pedirPermisoBrujula();
@@ -252,8 +262,14 @@ export function iniciarPantallaPruebas(raiz, { reporte, lugar = () => null, relo
     boton.disabled = true;
     const resultado = await sesion.encender(permiso);
     boton.disabled = false;
-    if (resultado.error) {
-      avisarError(resultado.error);
+    if (!resultado.error) return;
+    avisarError(resultado.error, 'camara');
+    // Sin cámara igual se puede responder «No hay» o saltar: el renglón que tiene pregunta se queda
+    // abierto, sin el botón de la foto. Los demás vuelven a la lista, con el aviso arriba.
+    if (estado.vista === 'camara' && renglonActual()?.pregunta) {
+      estado.sinCamara = true;
+      pintarCamara();
+    } else {
       mostrarLista();
     }
   }
@@ -273,7 +289,7 @@ export function iniciarPantallaPruebas(raiz, { reporte, lugar = () => null, relo
     $('#prueba-sin-escala').hidden = !f?.escala;
     $('#prueba-sin-escala').textContent = r.sinEscala ? 'Ya tengo con qué medir' : 'No tengo con qué medir';
     $('#prueba-velocidad').hidden = !r.medible;
-    $('#prueba-disparar').hidden = declarado;
+    $('#prueba-disparar').hidden = declarado || estado.sinCamara;
     pintarPregunta(r);
     pintarTira(r);
     pintarVoz();

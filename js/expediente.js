@@ -22,6 +22,7 @@ import { fechaLarga, fechaYHora, horaDeColombia } from './fechas.js';
 import { distancia, numero, puntoCardinal } from './geo.js';
 import { NO_ES_PRUEBA_DE_EMBRIAGUEZ, respuestasDeAntes, resumenDeAntes } from './antes.js';
 import { queLeFalta } from './sello.js';
+import { LADO_MAYOR } from './fotos.js';
 import { CLAVES, esDeLaPrueba, estadoDeLasPruebas, fotosDeLaPrueba, resumenDeLasPruebas, SALTADA, TIPOS, tituloDelRenglon } from './pruebas.js';
 
 const GRADO = Math.PI / 180;
@@ -39,6 +40,11 @@ const PASOS = { escena: 'Escena', carro: 'Carro', danos: 'Daño' };
 // adjunto de la cadena.
 export function datosDeLaFoto(r) {
   const problemas = r.calidad?.problemas ?? [];
+  // Las fotos de cerca de «Antes de mover» (la huella, la llanta) se guardan sin reducir y van
+  // enteras al PDF para que un perito las amplíe. Si el pie no lo dice, nadie sabe que vale la pena
+  // acercarse. Todas las demás miden a lo sumo LADO_MAYOR: más grande solo puede ser una de esas.
+  const ancho = r.foto?.ancho ?? 0;
+  const alto = r.foto?.alto ?? 0;
   const fuente = r.rumboFuente === 'iphone' ? ' (brújula del iPhone)' : r.rumboFuente === 'android' ? ' (brújula del Android)' : '';
   return {
     registro: r.indice + 1,
@@ -47,6 +53,7 @@ export function datosDeLaFoto(r) {
     rumbo: r.rumbo === null || r.rumbo === undefined ? 'Sin brújula' : `Mirando al ${puntoCardinal(r.rumbo)}, ${numero(r.rumbo)}°${fuente}`,
     gps: r.gps ? `GPS ${r.gps.lat.toFixed(5)}, ${r.gps.lon.toFixed(5)}${Number.isFinite(r.gps.precision) ? ` (±${Math.round(r.gps.precision)}\u00a0m)` : ''}` : 'Sin GPS',
     revision: problemas.length ? `Aceptada aunque salió ${problemas.map((p) => (NOMBRES_DE_PROBLEMAS[p] || p).toLowerCase()).join(', ')}` : '',
+    sinReducir: Math.max(ancho, alto) > LADO_MAYOR ? `Sin reducir: ${ancho} × ${alto} px. Se puede ampliar en el PDF.` : '',
   };
 }
 

@@ -14,7 +14,9 @@ export const MENSAJES_CAMARA = {
   sinCamara: 'Este navegador no da la cámara en vivo. Ábrela en Safari (iPhone) o en Chrome (Android).',
   NotAllowedError:
     'La app no tiene permiso para usar la cámara. En iPhone: toca «aA» en la barra de Safari › Configuración del sitio web › Cámara › Permitir. En Android: toca el candado junto a la dirección › Permisos › Cámara. Luego recarga la página.',
-  NotFoundError: 'Este aparato no tiene cámara.',
+  // No «este aparato no tiene cámara»: la app no puede saberlo. Medido el 26-nov en Chrome: una
+  // cámara que se trabó da este mismo error hasta cerrar el navegador.
+  NotFoundError: 'No se encontró la cámara. Cierra las apps que la estén usando y vuelve a intentarlo; si sigue igual, cierra el navegador del todo y abre la app otra vez.',
   NotReadableError: 'Otra app está usando la cámara. Ciérrala y vuelve a intentarlo.',
   AbortError: 'La cámara no arrancó. Vuelve a intentarlo.',
   sinImagen: 'La cámara todavía no da imagen. Espera un segundo y vuelve a tocar.',

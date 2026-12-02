@@ -304,6 +304,12 @@ Los 8 pasos:
    («Lo que se borra primero»), al expediente y al PDF («Antes de mover: lo que
    se borra primero», en hoja propia). **La app no calcula velocidades**: lo
    dice en la cámara de la huella, en la medida y en el expediente.
+   Pulido del 2-dic: debajo de cada foto sin reducir, el PDF dice su medida y
+   «Se puede ampliar en el PDF» (va entera; si no se dice, nadie se acerca). Si
+   la cámara no abre, el renglón que tiene pregunta se queda abierto sin el
+   botón de la foto, para responder «No hay» o saltar, con el porqué arriba; y
+   el aviso ya no dice «Este aparato no tiene cámara», que la app no puede saber.
+   Probado en el PC con la red cortada: E1 entero, sellar y el PDF.
 
    **La vuelta (13-nov), uno de los renglones de arriba.** Parada en
    el punto del golpe, la persona gira sobre sí misma y toma 8 fotos:
@@ -979,7 +985,7 @@ sale como defecto. Si no, una función rota se leería como «no tiene permiso»
 ## Trampas que ya mordieron
 
 - **La cámara de mentira del Edge oculto se muere a los ~20 s abierta** (26-nov,
-  medido): después da `NotFoundError` («Este aparato no tiene cámara») en
+  medido): después da `NotFoundError` («No se encontró la cámara…») en
   cualquier medida, hasta cerrar el Edge. Parece un fallo de la app y no lo es;
   casi hace quitar los 3840×2160 de «Antes de mover» por una conclusión mal
   sacada. Para recorrer una cámara en el PC se usa una sintética (un lienzo con
