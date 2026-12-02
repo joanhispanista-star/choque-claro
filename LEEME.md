@@ -644,6 +644,12 @@ publicado (55 de 55: lista, cámara, huella con su medida, saltar, «No hay», q
 lo vio, el final y el paso 8), con una cámara sintética: la de mentira del Edge
 oculto se muere a los 20 s (ver «Trampas»).
 
+**El pulido de E1, publicado el mié 2-dic (`7209717`)** con el «Sí, publícalo» de
+Joan: a los 30 s Pages servía la versión `26c800623155`, con los 136 archivos
+idénticos a lo sellado. Contra el sitio publicado pasaron E1 entero (55 de 55) y
+la cámara que no abre (16 de 16: el aviso nuevo, «No hay» sin cámara, saltar, y el
+botón de la foto que vuelve cuando la cámara abre).
+
 **NO probado en un celular todavía.** GitHub Pages está encendido desde el
 13-nov (todos los archivos llegan, el motor del lector con `application/wasm`).
 Ver «Lo que falta probar en el iPhone».
