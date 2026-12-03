@@ -16,6 +16,9 @@ import { iniciarPantallaDanos } from './pantalla-danos.js';
 import { iniciarPantallaCroquis } from './pantalla-croquis.js';
 import { iniciarPantallaEnviar } from './pantalla-enviar.js';
 import { iniciarPantallaReportes } from './pantalla-reportes.js';
+import { iniciarPantallaMiCarro } from './pantalla-mi-carro.js';
+import { iniciarPantallaAceite } from './pantalla-aceite.js';
+import { crearMiCarroEnCurso } from './mi-carro-bd.js';
 import { crearReporteEnCurso } from './reporte-en-curso.js';
 import { sirveParaUnChoqueNuevo } from './reporte-bd.js';
 import { completaElLugar, leFaltaAlgo, lugarParaElReporte } from './sello.js';
@@ -24,27 +27,32 @@ import { crearSinSenal } from './sin-senal.js';
 
 // Lo que no es un paso lleva null: la barra dice el nombre de la pantalla (la portada, nada).
 // «Antes de mover» (E1) es el paso 4, y la vuelta de la escena es uno de sus renglones: también 4.
-const PASOS = { inicio: null, choque: 1, heridos: 1, 'a-salvo': 2, antes: 2, donde: 3, pruebas: 4, escena: 4, carros: 5, danos: 6, croquis: 7, enviar: 8, reportes: null, agregar: null };
-const TITULOS = { inicio: '', reportes: 'Tus reportes', agregar: 'En tu teléfono' };
+const PASOS = { inicio: null, choque: 1, heridos: 1, 'a-salvo': 2, antes: 2, donde: 3, pruebas: 4, escena: 4, carros: 5, danos: 6, croquis: 7, enviar: 8, reportes: null, agregar: null, 'mi-carro': null, aceite: null };
+const TITULOS = { inicio: '', reportes: 'Tus reportes', agregar: 'En tu teléfono', 'mi-carro': 'Mi carro', aceite: 'Aceite' };
 const TOTAL_PASOS = 8;
 const sinSenal = crearSinSenal();
 const instalacion = escucharInstalacion();
 const reporte = crearReporteEnCurso();
+// «Mi carro» (M1): su propia base, aparte de la de los reportes (mi-carro-bd.js). Lo comparten la
+// portada, su pantalla, la del aceite y el paso 5, que llena el carro A con él.
+const miCarro = crearMiCarroEnCurso();
 let donde = null;
 let actual = null;
 // Todas menos el paso 3 y las que son solo texto: se crean la primera vez que
 // se entra y se apagan al salir.
 const perezosas = {};
 const INICIAR = {
-  inicio: () => iniciarPantallaInicio(document.querySelector('#p-inicio'), { reporte, abrir: abrirReporte, sinSenal }),
+  inicio: () => iniciarPantallaInicio(document.querySelector('#p-inicio'), { reporte, abrir: abrirReporte, sinSenal, miCarro }),
   agregar: () => iniciarPantallaAgregar(document.querySelector('#p-agregar'), { sinSenal, instalacion }),
   reportes: () => iniciarPantallaReportes(document.querySelector('#p-reportes'), { reporte, abrir: abrirReporte }),
   antes: () => iniciarPantallaAntes(document.querySelector('#p-antes'), { reporte, preparar: prepararElChoque }),
   pruebas: () => iniciarPantallaPruebas(document.querySelector('#p-pruebas'), { reporte, lugar: lugarGuardable }),
   escena: () => iniciarPantallaEscena(document.querySelector('#p-escena'), { reporte, puntoDelChoque, empezarOtro }),
-  carros: () => iniciarPantallaCarros(document.querySelector('#p-carros'), { reporte }),
+  carros: () => iniciarPantallaCarros(document.querySelector('#p-carros'), { reporte, miCarro }),
   danos: () => iniciarPantallaDanos(document.querySelector('#p-danos'), { reporte }),
   croquis: () => iniciarPantallaCroquis(document.querySelector('#p-croquis'), { reporte, lugar: lugarDelChoque }),
+  'mi-carro': () => iniciarPantallaMiCarro(document.querySelector('#p-mi-carro'), { miCarro }),
+  aceite: () => iniciarPantallaAceite(document.querySelector('#p-aceite'), { miCarro }),
   enviar: () => iniciarPantallaEnviar(document.querySelector('#p-enviar'), { reporte, guardarLugar: guardarYCompletarElLugar, antesDeSellar: () => lugar.guardando, empezarOtro }),
 };
 
@@ -308,5 +316,8 @@ globalThis.__choqueClaro = {
   pantallaReportes: () => perezosas.reportes,
   pantallaAntes: () => perezosas.antes,
   pantallaInicio: () => perezosas.inicio,
+  pantallaMiCarro: () => perezosas['mi-carro'],
+  pantallaAceite: () => perezosas.aceite,
+  miCarro,
   sinSenal,
 };

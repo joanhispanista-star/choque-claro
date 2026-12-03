@@ -32,6 +32,7 @@
   <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3.5 22 20.5H2z"/><path d="M12 10v4.5"/><path d="M12 17.6v.1"/></symbol>
   <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.2 3.5h3l1.6 4.2-2 1.5a12 12 0 0 0 6 6l1.5-2 4.2 1.6v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></symbol>
   <symbol id="i-celular" viewBox="0 0 24 24"><rect x="6.500" y="2.500" width="11" height="19" rx="2.200"/><path d="M12 7v7.500"/><path d="m9 11.800 3 3 3-3"/><path d="M10.500 18.500h3"/></symbol>
+  <symbol id="i-carro" viewBox="0 0 24 24"><path d="M5.200 11.300 6.900 6.700a2 2 0 0 1 1.900-1.300h6.400a2 2 0 0 1 1.900 1.300l1.700 4.600"/><rect x="3.500" y="11.300" width="17" height="6.200" rx="1.600"/><path d="M6.200 17.500v2M17.800 17.500v2"/><path d="M6.800 14.400h1.600M15.600 14.400h1.600"/></symbol>
 </svg>
 
 <main>
@@ -58,6 +59,22 @@
       <span class="que">Ya está bajada: se cambia en un segundo.</span>
       <button class="boton boton-chico" type="button" id="inicio-actualizar">Actualizar</button>
     </div>
+
+    <!-- «Mi carro» (pantalla-inicio.js). Con carro: su foto, su nombre, su placa y lo más urgente (la
+         B del boceto del 25-nov), empolvado si algo venció. Sin carro: la baldosa para registrarlo. -->
+    <a class="mi-carro-tarjeta mc-portada" id="inicio-mi-carro" href="#mi-carro" data-ir="mi-carro" hidden>
+      <img id="inicio-mi-carro-foto" alt="" hidden>
+      <svg class="trazo mc-sin-foto" id="inicio-mi-carro-sin-foto" aria-hidden="true"><use href="#i-carro"/></svg>
+      <span class="mc-portada-texto">
+        <strong id="inicio-mi-carro-nombre"></strong>
+        <span class="mc-placa" id="inicio-mi-carro-placa"></span>
+        <span class="mc-aviso" id="inicio-mi-carro-aviso"></span>
+      </span>
+    </a>
+    <a class="baldosa ancha mc-baldosa" id="inicio-mi-carro-nuevo" href="#mi-carro" data-ir="mi-carro" hidden>
+      <svg class="trazo" aria-hidden="true"><use href="#i-carro"/></svg>
+      <span><strong>Mi carro</strong><span>Sus fechas y su aceite, con aviso en tu calendario. El día del choque, ya está lleno.</span></span>
+    </a>
 
     <div id="inicio-antes">
       <h2 class="subtitulo">Antes de que te pase</h2>
@@ -396,6 +413,22 @@
 
     <div id="carros-lista">
       <p>Una vuelta de 8 fotos alrededor de cada carro, y la app lee la placa. Empieza por el tuyo.</p>
+      <!-- El carro A lleno con «Mi carro» (pantalla-carros.js, prellenarConMiCarro). Las fechas son
+           para la persona: no entran al expediente. -->
+      <div class="mc-ya-esta" id="carros-mi-carro" hidden>
+        <div class="mi-carro-tarjeta mc-portada">
+          <img id="carros-mi-carro-foto" alt="" hidden>
+          <svg class="trazo mc-sin-foto" id="carros-mi-carro-sin-foto" aria-hidden="true"><use href="#i-carro"/></svg>
+          <span class="mc-portada-texto">
+            <strong>Tu carro ya está</strong>
+            <span class="mc-placa" id="carros-mi-carro-placa"></span>
+            <span class="suave" id="carros-mi-carro-descripcion"></span>
+          </span>
+        </div>
+        <dl class="mc-tabla" id="carros-mi-carro-fechas"></dl>
+        <p class="nota">Las fechas son las que tú pusiste en «Mi carro».</p>
+        <button class="boton boton-claro boton-chico" type="button" id="carros-no-iba">No iba en este carro</button>
+      </div>
       <div class="tarjetas-carros" id="carros-tarjetas"></div>
       <button class="boton boton-suave" type="button" id="carros-agregar">Agregar otro carro</button>
       <button class="boton" type="button" data-ir="danos">Siguiente: los daños</button>
@@ -682,6 +715,227 @@
     <h2>¿Otro choque?</h2>
     <button class="boton boton-claro" type="button" id="enviar-nuevo">Empezar un reporte nuevo</button>
     <p class="nota">Este queda guardado en el teléfono: lo encuentras en el inicio, en «Tus reportes».</p>
+  </section>
+
+  <!-- «Mi carro» (pantalla-mi-carro.js, M1 del 2-dic-2026): registrarlo, sus fechas, su color y su
+       nombre, y «Su estado». Una vista a la vez. La placa se escribe: escanear la tarjeta espera el sí
+       de Joan para bajar la librería (PLAN.md, «M1, el diseño»). -->
+  <section class="pantalla" id="p-mi-carro" hidden>
+    <a class="volver" href="#inicio" data-ir="inicio">‹ Volver al inicio</a>
+    <p class="estado-ubicacion error" id="mc-error" role="alert" hidden></p>
+
+    <div id="mc-cargando"><p class="suave">Abriendo tu carro…</p></div>
+
+    <div id="mc-safari" hidden>
+      <h1>Primero, tenla en tu pantalla de inicio</h1>
+      <p>En el iPhone, Safari borra lo que guarda una página si pasan siete días sin abrirla. Tu carro va a vivir aquí meses: agrégala a tu pantalla de inicio y regístralo desde el ícono.</p>
+      <button class="boton" type="button" data-ir="agregar">Cómo agregarla</button>
+      <button class="boton boton-suave" type="button" id="mc-safari-seguir">Registrarlo aquí de todos modos</button>
+      <p class="nota">Si lo registras aquí, guarda una copia cuando termines: con ella lo recuperas.</p>
+    </div>
+
+    <form id="mc-datos" hidden novalidate>
+      <h1>Tu carro</h1>
+      <p class="suave">La placa, y si la sabes la marca y la línea: con ellas el 3D sale con las medidas del tuyo.</p>
+      <label class="campo">Placa
+        <input id="mc-placa" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC123">
+      </label>
+      <p class="alerta" id="mc-placa-aviso" role="status" hidden></p>
+      <h2 class="mc-campo-titulo">Marca y línea <span class="suave">(si la sabes)</span></h2>
+      <p class="linea-elegida" id="mc-linea-elegida" hidden></p>
+      <button class="boton boton-suave boton-chico" type="button" id="mc-linea-quitar" hidden>Quitar</button>
+      <label class="campo" id="mc-linea-campo">Búscala en el catálogo
+        <input id="mc-linea-buscar" type="search" autocomplete="off" spellcheck="false" placeholder="Ej.: Spark GT, Onix, Duster">
+      </label>
+      <div class="sugerencias" id="mc-linea-sugerencias"></div>
+      <label class="campo">Modelo, el año <span class="suave">(si lo sabes)</span>
+        <input id="mc-modelo" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="2008">
+      </label>
+      <p class="estado-ubicacion error" id="mc-datos-error" role="alert" hidden></p>
+      <button class="boton" type="submit" id="mc-datos-seguir">Siguiente: las fechas</button>
+      <button class="boton boton-suave" type="button" id="mc-datos-cancelar" hidden>Cancelar</button>
+      <button class="boton boton-claro" type="button" id="mc-datos-copia">Tengo una copia de mi carro</button>
+    </form>
+
+    <div id="mc-fechas" hidden>
+      <h1>¿Cuándo vence?</h1>
+      <p class="suave">Míralo en tus papeles, o consúltalo gratis en el RUNT con tu placa y tu cédula, en la página oficial.</p>
+      <div id="mc-documentos"></div>
+      <a class="boton boton-suave" id="mc-runt" href="#" target="_blank" rel="noopener">Abrir la consulta del RUNT</a>
+      <p class="nota">El RUNT pide su propia verificación: la abres tú y copias la fecha. La app no lo consulta.</p>
+      <p class="estado-ubicacion error" id="mc-fechas-error" role="alert" hidden></p>
+      <button class="boton" type="button" id="mc-fechas-seguir">Siguiente: su color y su nombre</button>
+      <button class="boton boton-suave" type="button" id="mc-fechas-cancelar" hidden>Cancelar</button>
+    </div>
+
+    <div id="mc-color" hidden>
+      <div class="mi-carro-tarjeta mc-vivo" id="mc-vivo">
+        <canvas id="mc-lienzo" aria-label="Tu carro en 3D. Se gira con el dedo."></canvas>
+        <p class="mc-armando" id="mc-armando" hidden>Armando tu carro…</p>
+      </div>
+      <p class="nota" id="mc-sin-3d" hidden></p>
+      <div class="mc-nombre-fila">
+        <h2><label for="mc-nombre">¿Cómo se llama?</label></h2>
+        <span class="mc-placa" id="mc-color-placa"></span>
+      </div>
+      <input class="mc-entrada" id="mc-nombre" type="text" maxlength="30" autocomplete="off" placeholder="Ej.: El Rayo">
+      <div class="mc-colores" id="mc-colores" role="group" aria-label="El color de tu carro"></div>
+      <p class="nota" id="mc-nota-3d"></p>
+      <p class="estado-ubicacion error" id="mc-color-error" role="alert" hidden></p>
+      <button class="boton" type="button" id="mc-color-guardar">Guardar</button>
+      <button class="boton boton-suave" type="button" id="mc-color-cancelar" hidden>Cancelar</button>
+    </div>
+
+    <div id="mc-estado" hidden>
+      <div class="mi-carro-tarjeta mc-grande">
+        <img id="mc-foto" alt="" hidden>
+        <svg class="trazo mc-sin-foto" id="mc-sin-foto" aria-hidden="true"><use href="#i-carro"/></svg>
+      </div>
+      <div class="mc-nombre-fila">
+        <h1 id="mc-estado-nombre"></h1>
+        <span class="mc-placa" id="mc-estado-placa"></span>
+      </div>
+      <p class="suave" id="mc-estado-descripcion" hidden></p>
+      <ul class="mc-renglones" id="mc-renglones"></ul>
+      <div class="dos-botones">
+        <button class="boton" type="button" id="mc-calendario">Ponerlo en mi calendario</button>
+        <button class="boton boton-suave" type="button" id="mc-km">Cambiar kilometraje</button>
+      </div>
+      <p class="nota" id="mc-nota-aceite" hidden></p>
+      <p class="nota" id="mc-calendario-nota" role="status" hidden></p>
+      <form class="bloque" id="mc-km-formulario" hidden novalidate>
+        <label class="campo">¿Cuántos kilómetros marca hoy el tablero?
+          <input id="mc-km-texto" type="text" inputmode="numeric" maxlength="11" autocomplete="off">
+        </label>
+        <p class="estado-ubicacion error" id="mc-km-error" role="alert" hidden></p>
+        <div class="dos-botones">
+          <button class="boton" type="submit">Guardar</button>
+          <button class="boton boton-suave" type="button" id="mc-km-cancelar">Cancelar</button>
+        </div>
+      </form>
+      <p class="nota">Las fechas son las que tú pusiste: la app no consulta el RUNT ni sabe si el SOAT se pagó.</p>
+
+      <h2 class="subtitulo">Cambiar</h2>
+      <div class="mc-cambiar">
+        <button class="renglon-liso" type="button" id="mc-cambiar-fechas"><span>Las fechas</span><small>›</small></button>
+        <button class="renglon-liso" type="button" id="mc-cambiar-color"><span>El color o el nombre</span><small>›</small></button>
+        <button class="renglon-liso" type="button" id="mc-cambiar-datos"><span>La placa, la línea o el modelo</span><small>›</small></button>
+      </div>
+
+      <section class="bloque" aria-labelledby="mc-copia-titulo">
+        <h3 id="mc-copia-titulo">Tu copia</h3>
+        <p class="nota">Un archivo con tu carro, sus fechas y su aceite. Guárdalo en tus archivos o en tu WhatsApp: si cambias de teléfono, o se borra lo de esta página, con él lo recuperas.</p>
+        <div class="dos-botones">
+          <button class="boton boton-suave" type="button" id="mc-copia-guardar">Guardar una copia</button>
+          <button class="boton boton-suave" type="button" id="mc-copia-abrir">Abrir una copia</button>
+        </div>
+        <p class="nota" id="mc-copia-estado" role="status" hidden></p>
+        <div id="mc-copia-seguro" hidden>
+          <p class="alerta" id="mc-copia-seguro-texto"></p>
+          <div class="dos-botones">
+            <button class="boton" type="button" id="mc-copia-si">Sí, cambiarlo</button>
+            <button class="boton boton-suave" type="button" id="mc-copia-no">No</button>
+          </div>
+        </div>
+      </section>
+
+      <button class="boton boton-claro" type="button" id="mc-borrar">Borrar mi carro</button>
+      <div class="bloque" id="mc-borrar-seguro" hidden>
+        <p>Se borran tu carro, sus fechas y su aceite de este teléfono. Tus reportes de choques no se tocan.</p>
+        <div class="dos-botones">
+          <button class="boton boton-peligro" type="button" id="mc-borrar-si">Sí, borrarlo</button>
+          <button class="boton boton-suave" type="button" id="mc-borrar-no">No</button>
+        </div>
+      </div>
+    </div>
+
+    <input type="file" id="mc-copia-archivo" accept="application/json,.json" hidden>
+  </section>
+
+  <!-- «Aceite» (pantalla-aceite.js, M1): lo que la persona anota. La app no recomienda un aceite. -->
+  <section class="pantalla" id="p-aceite" hidden>
+    <a class="volver" href="#mi-carro" data-ir="mi-carro">‹ Volver a tu carro</a>
+    <p class="estado-ubicacion error" id="aceite-error" role="alert" hidden></p>
+
+    <div id="aceite-sin-carro" hidden>
+      <h1>El aceite</h1>
+      <p>El aceite se anota en tu carro: regístralo primero.</p>
+      <button class="boton" type="button" data-ir="mi-carro">Registrar mi carro</button>
+    </div>
+
+    <div id="aceite-con-carro" hidden>
+      <h1>Último cambio</h1>
+      <p class="suave" id="aceite-ninguno" hidden>Todavía no has anotado ninguno. Copia lo de la factura o del sticker del vidrio: con el próximo cambio que dice el sticker, la app te dice cuándo toca.</p>
+      <dl class="mc-tabla" id="aceite-ultimo" hidden></dl>
+      <button class="boton boton-claro boton-chico" type="button" id="aceite-quitar-ultimo" hidden>Quitar el último cambio</button>
+      <button class="boton" type="button" id="aceite-anotar">Anotar un cambio</button>
+
+      <form class="bloque" id="aceite-formulario" hidden novalidate>
+        <h3>Anotar un cambio</h3>
+        <label class="campo">Fecha del cambio
+          <input id="aceite-fecha" type="date" min="1990-01-01">
+        </label>
+        <label class="campo">Kilómetros en el tablero
+          <input id="aceite-km" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="Ej.: 78.000">
+        </label>
+        <label class="campo">Aceite <span class="suave">(si lo sabes)</span>
+          <input id="aceite-que" type="text" maxlength="40" autocomplete="off" placeholder="Ej.: 5W-30 sintético">
+        </label>
+        <label class="campo">Dónde <span class="suave">(si quieres)</span>
+          <input id="aceite-donde" type="text" maxlength="40" autocomplete="off" placeholder="Ej.: la lubriteca del barrio">
+        </label>
+        <p class="mc-sticker">El próximo cambio, como lo dice el sticker del vidrio:</p>
+        <div class="mc-dos-campos">
+          <label class="campo">En kilómetros
+            <input id="aceite-proximo-km" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="83.000">
+          </label>
+          <label class="campo">O en fecha
+            <input id="aceite-proxima-fecha" type="date" min="1990-01-01">
+          </label>
+        </div>
+        <p class="estado-ubicacion error" id="aceite-formulario-error" role="alert" hidden></p>
+        <div class="dos-botones">
+          <button class="boton" type="submit">Guardar</button>
+          <button class="boton boton-suave" type="button" id="aceite-cancelar">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="mc-ojo">
+        <b>¿Cuál le echo?</b>
+        <p id="aceite-cual-texto"></p>
+      </div>
+      <div class="mc-manual" id="aceite-manual-dice" hidden>
+        <b>Lo que dice tu manual</b>
+        <p id="aceite-manual-texto"></p>
+        <small id="aceite-manual-pagina"></small>
+      </div>
+      <button class="boton boton-suave" type="button" id="aceite-manual-escribir">Escribir lo que dice mi manual</button>
+      <form class="bloque" id="aceite-manual-formulario" hidden novalidate>
+        <h3>Lo que dice tu manual</h3>
+        <p class="nota">Cópialo del manual del propietario o de la tapa del aceite del motor.</p>
+        <div class="mc-dos-campos">
+          <label class="campo">Grado
+            <input id="manual-grado" type="text" maxlength="20" autocomplete="off" placeholder="5W-30">
+          </label>
+          <label class="campo">Norma
+            <input id="manual-norma" type="text" maxlength="30" autocomplete="off" placeholder="API SN">
+          </label>
+          <label class="campo">Litros
+            <input id="manual-litros" type="text" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="4,2">
+          </label>
+          <label class="campo">Página
+            <input id="manual-pagina" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="212">
+          </label>
+        </div>
+        <div class="dos-botones">
+          <button class="boton" type="submit">Guardar</button>
+          <button class="boton boton-suave" type="button" id="aceite-manual-cancelar">Cancelar</button>
+        </div>
+      </form>
+
+      <h2 class="subtitulo" id="aceite-historial-titulo" hidden>Los anteriores</h2>
+      <ul class="mc-historial" id="aceite-historial"></ul>
+    </div>
   </section>
 </main>
 

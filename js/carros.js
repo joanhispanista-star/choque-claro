@@ -189,6 +189,8 @@ export function estadoDeLaPlaca(carro, { leyendo = false } = {}) {
     return { tipo: 'lista', texto: placa.texto, detalle: `Escrita por ti.${antes}` };
   }
   if (placa.fuente === 'sin-placa') return { tipo: 'sin-placa', texto: '', detalle: 'Dijiste que no tiene placa o que no se ve.' };
+  // El carro A lleno desde «Mi carro» (mi-carro.js, conMiCarro): la escribió la persona, otro día.
+  if (placa.fuente === 'mi-carro') return { tipo: 'lista', texto: placa.texto, detalle: 'Tomada de «Mi carro», donde la escribiste tú.' };
   if (leyendo) return { tipo: 'leyendo', texto: '', detalle: 'Leyendo la placa en la foto… La primera vez el teléfono baja el lector (unos 17\u00a0MB).' };
   if (lectura) {
     return {

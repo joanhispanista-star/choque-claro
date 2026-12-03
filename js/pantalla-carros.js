@@ -11,6 +11,10 @@
 // hasta que la persona lo ve; en el taller, una X a 30° salió K.
 //
 // Lo que decide todo eso es puro y tiene pruebas (carros.js, escena.js).
+//
+// Con «Mi carro» (M1, 2-dic-2026) el carro A llega lleno: la placa y la línea que la persona
+// escribió allá, una vez, en un reporte que todavía no tiene carros (mi-carro.js, debePrellenar).
+// La caja «Tu carro ya está» lo dice, con sus fechas, y deja deshacerlo («No iba en este carro»).
 import { pedirPermisoBrujula } from './brujula.js';
 import { NOMBRES_DE_PROBLEMAS } from './calidad.js';
 import { estadoDeLaVuelta, etiquetaDeLaFoto, textoDeLaCuenta } from './escena.js';
@@ -40,14 +44,17 @@ import {
   textoDeLasFaltantes,
 } from './carros.js';
 import { normalizarCarroceria, CARROCERIAS } from './carrocerias.js';
+import { conMiCarro, debePrellenar, descripcionDelCarro, esDeMiCarro, estadoDelCarro, sinMiCarro } from './mi-carro.js';
+import { fotoEnPantalla } from './pantalla-mi-carro.js';
 import { detalle } from './reporte-en-curso.js';
 import { crearVueltaEnPantalla } from './vuelta-en-pantalla.js';
 
 const SUGERENCIAS = 6;
 const ESPERA_AL_ESCRIBIR_MS = 150;
 
-export function iniciarPantallaCarros(raiz, { reporte }) {
+export function iniciarPantallaCarros(raiz, { reporte, miCarro = null }) {
   const $ = (selector) => raiz.querySelector(selector);
+  const fotoDeMiCarro = fotoEnPantalla($('#carros-mi-carro-foto'), $('#carros-mi-carro-sin-foto'));
   const estado = {
     activa: false,
     vista: 'lista',
@@ -123,7 +130,65 @@ export function iniciarPantallaCarros(raiz, { reporte }) {
     mostrarVista('lista');
   }
 
+  // «Tu carro ya está»: solo mientras el carro A sea el de «Mi carro» (si la persona le cambió la
+  // placa a mano, ya no lo es, y la caja se va).
+  function pintarMiCarro() {
+    const a = carroDe(carros(), 'A');
+    const mio = miCarro?.actual();
+    const mostrar = !!(mio && a && esDeMiCarro(a) && a.placa.texto === mio.placa);
+    $('#carros-mi-carro').hidden = !mostrar;
+    if (!mostrar) return;
+    fotoDeMiCarro.poner(mio.imagen);
+    $('#carros-mi-carro-placa').textContent = placaParaMostrar(mio.placa);
+    const descripcion = $('#carros-mi-carro-descripcion');
+    descripcion.textContent = descripcionDelCarro(mio).replaceAll(' · ', ', ');
+    descripcion.hidden = !descripcion.textContent;
+    const { documentos } = estadoDelCarro(mio, new Date());
+    $('#carros-mi-carro-fechas').replaceChildren(
+      ...documentos.map((d) => {
+        const fila = document.createElement('div');
+        const nombre = document.createElement('dt');
+        nombre.textContent = d.nombre;
+        const valor = document.createElement('dd');
+        valor.textContent = d.detalle;
+        fila.append(nombre, valor);
+        return fila;
+      }),
+    );
+  }
+
+  // El carro A con «Mi carro», una sola vez (debePrellenar): lo que la persona ya decidió aquí no se
+  // pisa. Va por detrás de la lista, sin hacerla esperar: el día del choque una base lenta del
+  // iPhone no puede trabar el paso 5. Si no abre, se sigue sin él. Devuelve si llenó el carro A.
+  async function prellenarConMiCarro() {
+    if (!miCarro) return false;
+    let mio;
+    try {
+      mio = await miCarro.cargar();
+    } catch {
+      return false;
+    }
+    const rep = reporte.reporte();
+    if (!estado.activa || !debePrellenar(rep, mio)) return false;
+    let lleno = false;
+    try {
+      // Se vuelve a mirar en su turno de la fila: la persona pudo escribir la placa mientras tanto.
+      await cambiarCarros(
+        (lista) => {
+          lleno = debePrellenar(reporte.reporte(), mio);
+          return lleno ? conMiCarro(lista, mio) : lista;
+        },
+        { deReporte: rep.id },
+      );
+    } catch (error) {
+      avisarError(`No se pudo poner tu carro de «Mi carro» (${detalle(error)}).`);
+      return false;
+    }
+    return lleno;
+  }
+
   function pintarLista() {
+    pintarMiCarro();
     const lista = carros();
     $('#carros-tarjetas').replaceChildren(
       ...lista.map((carro) => {
@@ -380,6 +445,15 @@ export function iniciarPantallaCarros(raiz, { reporte }) {
     }
     pintarLista();
   });
+  $('#carros-no-iba').addEventListener('click', async () => {
+    try {
+      await cambiarCarros(sinMiCarro);
+    } catch (error) {
+      avisarError(`No se pudo quitar tu carro (${detalle(error)}).`);
+      return;
+    }
+    pintarLista();
+  });
   $('#carros-empezar').addEventListener('click', () => {
     // Lo primero, sin nada antes: el permiso de la brújula del iPhone (brujula.js).
     const permiso = pedirPermisoBrujula();
@@ -480,6 +554,11 @@ export function iniciarPantallaCarros(raiz, { reporte }) {
     if (!estado.activa) return;
     if (estado.vista === 'carro' && carroActual()) mostrarCarro();
     else mostrarLista();
+    prellenarConMiCarro().then((lleno) => {
+      if (!lleno || !estado.activa) return;
+      if (estado.vista === 'lista') pintarLista();
+      else if (estado.vista === 'carro' && estado.letra === 'A') mostrarCarro();
+    });
   }
 
   function salir() {

@@ -827,3 +827,108 @@ p { margin: 0 0 12px; }
 /* Las guías de aquí son más largas que las de la escena (la huella «a pedazos» con lluvia llega a 7
    renglones): con el visor un poco más bajo, «Tomar la foto» cabe sin bajar en un iPhone SE. */
 #prueba-visor { height: 40vh; }
+
+/* «Mi carro» (pantalla-mi-carro.js, pantalla-aceite.js, la tarjeta de la portada y la caja del paso 5),
+   M1 del 2-dic-2026. Las medidas son las del boceto que aprobó Joan el 25-nov
+   (_fuentes-ia/bocetos-mi-carro/mi-carro.css). El fondo de la tarjeta es un estudio de fotos claro: el
+   3D y su foto son transparentes y se ven sobre él, igual en todas partes. */
+.mi-carro-tarjeta { position: relative; display: block; border-radius: 18px; background: radial-gradient(120% 90% at 50% 30%, #ffffff 0%, #eef1f4 55%, #dde2e7 100%); border: 1px solid var(--borde); overflow: hidden; color: var(--texto); text-decoration: none; }
+.mi-carro-tarjeta img { display: block; width: 100%; }
+.mc-vivo canvas, .mc-grande img { display: block; width: 100%; aspect-ratio: 1200 / 760; }
+.mc-vivo canvas { cursor: grab; touch-action: none; }
+.mc-grande { min-height: 120px; }
+.mc-sin-foto { display: block; width: 72px; height: 72px; margin: 28px auto; color: var(--texto-suave); }
+.mc-armando { position: absolute; left: 0; right: 0; bottom: 10px; margin: 0; text-align: center; color: var(--texto-suave); font-weight: 600; }
+/* Con algo vencido, el carro se empolva; con todo al día, brilla. Se entiende sin leer. */
+.polvo { filter: saturate(0.35) brightness(0.9) sepia(0.28); }
+
+.mc-placa { display: inline-block; padding: 1px 9px; border: 2px solid #2b2b22; border-radius: 6px; background: #f3cf45; color: #1b1b16; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; white-space: nowrap; }
+.mc-nombre-fila { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 14px 0 6px; }
+.mc-nombre-fila h1, .mc-nombre-fila h2 { margin: 0; overflow-wrap: anywhere; }
+.mc-nombre-fila h2 { font-size: 21px; }
+
+/* La tarjeta de la portada y la del paso 5: la foto a la izquierda, saliéndose un poco, y el texto al lado. */
+.mc-portada { display: grid; grid-template-columns: 47% 1fr; align-items: center; gap: 6px; min-height: 112px; margin: 14px 0 0; padding-right: 12px; }
+/* La foto se sale de su columna hacia el texto; su borde derecho cortaba la sombra del carro en una
+   raya. El último 10 % se desvanece: ahí ya no hay carro, solo sombra. */
+.mc-portada img { width: 118%; max-width: none; margin: -4px 0 -10px -9%; -webkit-mask-image: linear-gradient(to right, #000 90%, transparent); mask-image: linear-gradient(to right, #000 90%, transparent); }
+.mc-portada .mc-sin-foto { width: 56px; height: 56px; margin: 20px auto; }
+.mc-portada-texto { display: grid; justify-items: start; gap: 3px; padding: 10px 0; }
+.mc-portada-texto strong { font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
+.mc-portada-texto .suave { font-size: 15px; line-height: 1.35; }
+.mc-aviso { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.mc-aviso-vencido { color: var(--peligro); }
+.mc-aviso-pronto, .mc-aviso-falta { color: var(--atencion); }
+.mc-aviso-al-dia { color: var(--acento); }
+.mc-baldosa { margin: 14px 0 0; }
+.mi-carro-tarjeta:focus-visible { outline: 3px solid var(--precision); outline-offset: 2px; }
+
+/* Los renglones de «Su estado»: un punto del color de cómo está, y el número grande a la derecha. */
+.mc-renglones { margin: 12px 0 0; padding: 0; list-style: none; border: 1px solid var(--borde); border-radius: 16px; background: var(--panel); overflow: hidden; }
+.mc-renglones li + li { border-top: 1px solid var(--borde); }
+.mc-renglon { display: grid; grid-template-columns: 12px 1fr auto; gap: 11px; align-items: center; padding: 10px 13px; color: var(--texto); text-decoration: none; }
+.mc-renglon b { display: block; font-size: 16.5px; line-height: 1.2; }
+.mc-renglon small { display: block; color: var(--texto-suave); font-size: 13.5px; line-height: 1.3; }
+.mc-punto { width: 12px; height: 12px; border-radius: 50%; background: var(--acento); }
+.mc-der { text-align: right; font-weight: 800; font-size: 19px; line-height: 1.1; white-space: nowrap; }
+.mc-der small { font-weight: 500; }
+.mc-pronto .mc-punto { background: var(--atencion); }
+.mc-pronto .mc-der { color: var(--atencion); }
+.mc-mal .mc-punto { background: var(--peligro); }
+.mc-mal .mc-der { color: var(--peligro); }
+.mc-gris .mc-punto { background: var(--borde); }
+a.mc-renglon:focus-visible { outline: 3px solid var(--precision); outline-offset: -3px; }
+
+/* Las fechas: la fecha es un botón con el calendario del teléfono encima, transparente. */
+.mc-doc { margin: 12px 0; padding: 12px 14px 14px; border: 1px solid var(--borde); border-radius: 16px; background: var(--panel); }
+.mc-doc > strong { display: block; margin-bottom: 8px; font-size: 17px; }
+.mc-opciones { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.mc-opcion { position: relative; display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 6px 8px; border: 2px solid var(--borde); border-radius: 12px; background: var(--panel); color: var(--texto); font: inherit; font-size: 16px; line-height: 1.2; text-align: center; cursor: pointer; }
+.mc-opcion.elegida { border-color: var(--acento); background: var(--acento-suave); color: var(--acento); font-weight: 600; }
+/* 16 px: con menos, el iPhone acerca la página al tocar el campo. */
+.mc-fecha input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+.mc-opcion:focus-visible, .mc-fecha:focus-within { outline: 3px solid var(--precision); outline-offset: 2px; }
+.mc-regla { margin-top: 10px; }
+.mc-regla summary { color: var(--acento); font-weight: 600; cursor: pointer; }
+.mc-regla p { margin: 6px 0 0; }
+.mc-campo-titulo { margin: 18px 0 0; font-size: 15px; font-weight: 400; color: var(--texto-suave); }
+
+/* El color y el nombre. */
+.mc-entrada { display: block; width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid var(--borde); border-radius: 10px; background: var(--panel); color: var(--texto); font: inherit; }
+.mc-colores { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 6px; }
+.mc-color { position: relative; width: 44px; height: 44px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--c, var(--borde)); box-shadow: 0 0 0 1px var(--borde); cursor: pointer; }
+.mc-color[aria-pressed="true"], .mc-otro.elegida { box-shadow: 0 0 0 3px var(--acento); }
+.mc-otro { background: conic-gradient(#e53935, #fdd835, #43a047, #1e88e5, #8e24aa, #e53935); }
+.mc-otro.elegida { background: var(--c); }
+.mc-otro input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.mc-color:focus-visible, .mc-otro:focus-within { outline: 3px solid var(--precision); outline-offset: 3px; }
+
+.mc-cambiar .renglon-liso { width: 100%; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.mc-cambiar .renglon-liso + .renglon-liso { margin-top: 8px; }
+
+/* El aceite, y la caja del paso 5: una tabla de dos columnas. */
+.mc-tabla { margin: 10px 0 0; padding: 0; border: 1px solid var(--borde); border-radius: 16px; background: var(--panel); overflow: hidden; }
+.mc-tabla div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 13px; font-size: 16px; }
+.mc-tabla div + div { border-top: 1px solid var(--borde); }
+.mc-tabla dt { color: var(--texto-suave); }
+.mc-tabla dd { margin: 0; font-weight: 700; text-align: right; }
+.mc-ojo, .mc-manual { margin: 14px 0 6px; padding: 12px 14px; border-radius: 14px; font-size: 15px; line-height: 1.4; }
+.mc-ojo { background: var(--atencion-suave); }
+.mc-ojo b { display: block; margin-bottom: 2px; color: var(--atencion); font-size: 16px; }
+.mc-ojo p, .mc-manual p { margin: 0; }
+.mc-manual { background: var(--panel); border: 1px solid var(--borde); }
+.mc-manual b { display: block; margin-bottom: 2px; font-size: 16px; }
+.mc-manual p { font-weight: 700; }
+.mc-manual small { color: var(--texto-suave); }
+.mc-sticker { margin: 14px 0 0; font-size: 15px; font-weight: 600; }
+.mc-dos-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.mc-dos-campos .campo { margin: 8px 0; }
+.mc-historial { margin: 8px 0; padding: 0; list-style: none; }
+.mc-historial-fila { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+.mc-historial-fila b { display: block; }
+.mc-historial-fila small { display: block; color: var(--texto-suave); font-size: 14px; }
+.mc-historial-fila .boton { margin: 0; flex: none; }
+.mc-ya-esta { margin: 0 0 18px; }
+.mc-ya-esta .mi-carro-tarjeta { margin-top: 0; }
+.mc-ya-esta .nota { margin: 8px 0 4px; }
+.mc-ya-esta .boton { margin: 4px 0 0; }

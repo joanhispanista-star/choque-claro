@@ -13,7 +13,7 @@ repositorio**, que es público: ver `.gitignore`.
 
 - `npm run dev` → <http://127.0.0.1:8320/>. Desde una sesión de Claude: la
   entrada `siniestros` de `PLAZA/.claude/launch.json`.
-- `npm test` → 459 pruebas en Node, sin internet (51 vienen del Taller con lo
+- `npm test` → 521 pruebas en Node (2-dic), sin internet (51 vienen del Taller con lo
   que se copió de allá; 16 corren la base de las cuentas en un Postgres dentro
   de Node, con PGlite).
 - **En el celular hace falta https**: por la IP del Wi-Fi (`npm run celular`,
@@ -36,14 +36,15 @@ repositorio**, que es público: ver `.gitignore`.
   y el del botón «Ver un ejemplo» (ver `pruebas/datos/LEEME.md`);
   `npm run ejemplos-via -- ejemplo` baja solo el del botón.
 
-## Lo que hay (26-nov-2026)
+## Lo que hay (2-dic-2026)
 
 **La portada** (25-nov, la A de los bocetos, que eligió Joan): lo del choque
 primero y grande («Tuve un choque» y «Hay heridos: llamar al 123», que marca de
 un toque y deja detrás la pantalla de los heridos); después, el reporte que
-quedó a medias; y abajo, «Antes de que te pase». Hoy ahí solo está **Tenerla en
-tu teléfono**: las otras baldosas del boceto (practicar, normas, mi carro) se
-ponen cuando existan, no antes. «Tus reportes» va al pie.
+quedó a medias; luego **«Mi carro»** (2-dic, ver abajo: con carro, su tarjeta;
+sin carro, la baldosa para registrarlo); y abajo, «Antes de que te pase», donde
+hoy solo está **Tenerla en tu teléfono**: las otras baldosas del boceto
+(practicar, normas) se ponen cuando existan, no antes. «Tus reportes» va al pie.
 
 Los 8 pasos:
 
@@ -510,9 +511,9 @@ app empezaba otro y no había cómo volver.
 
 **Abre sin señal** (25-nov, E0). Un choque en carretera es, muchas veces, sin
 señal, y hasta ese día la app no abría.
-- **Qué se guarda**: al abrirla la primera vez con internet, `sw.js` baja los 73
-  archivos de la app (1,92 MB). Lo pesado (los 60 archivos de la zona 3D y el
-  lector de placas, 24,9 MB) se guarda al usarlo. La portada dice en qué va:
+- **Qué se guarda**: al abrirla la primera vez con internet, `sw.js` baja los 90
+  archivos de la app (2,39 MB el 2-dic, con «Mi carro»). Lo pesado (los 52
+  archivos de la zona 3D y el lector de placas, 24,6 MB) se guarda al usarlo. La portada dice en qué va:
   «Ya abre sin señal», «Bajando…», o que no se pudo. Con todo adentro se abre, se
   ubica con el GPS, se toman las fotos, se marcan los daños, se dibuja el
   croquis, se sella y se arma el PDF sin internet ni servidor.
@@ -530,6 +531,47 @@ señal, y hasta ese día la app no abría.
   lo que se hizo en Safari) y hay que abrirla una vez con internet.
 - En este PC (`localhost`) el service worker no se enciende, para no ver
   versiones viejas al desarrollar; con `?sw=1` en la dirección, sí.
+
+**«Mi carro»** (2-dic, M1; la B de los bocetos, que eligió Joan el 25-nov). El
+carro de la persona, registrado una vez, antes del choque:
+- **Se registra a mano en tres pantallas**: la placa (solo de carro; a una de moto
+  se le dice que todavía no), la línea del mismo catálogo del paso 5 y el modelo;
+  las fechas del SOAT, la tecnomecánica y el seguro todo riesgo, cada una con
+  «No sé» (y «Aún no le toca» o «No tengo» donde aplica), con el enlace a la
+  consulta del RUNT; y el color y el nombre, mirando el carro en 3D (el carro
+  nuevo del Taller, el mismo de la recreación, con la luz y la pose del boceto).
+  Al guardar se le saca una foto al 3D (un
+  PNG de 960×608 en la base del teléfono): la portada pinta esa foto, no el 3D.
+- **Su estado**: cuántos días faltan para cada fecha (en amarillo a 30 días o
+  menos, en rojo si venció) y el aceite. Si algo venció, la foto sale empolvada,
+  también en la portada, que dice lo más urgente («El seguro venció hace 23
+  días»).
+- **El calendario**: un archivo .ics con las fechas por venir, cada una con dos
+  avisos (15 días antes y el día anterior, a las 9 de la mañana). Lo vencido no
+  va, y la nota lo dice. Desde el ícono del iPhone no se puede bajar un archivo:
+  ahí sale por la hoja de compartir.
+- **El aceite**: el último cambio con lo que dice el sticker del vidrio (el
+  próximo en kilómetros o en fecha), los anteriores, y lo que dice el manual,
+  escrito por la persona. Con el kilometraje que anota, «Su estado» dice cuánto
+  falta. **La app no recomienda un aceite**: no tiene los manuales verificados.
+- **La copia**: «Guardar una copia» entrega un .json sin la foto (por la hoja de
+  compartir, o como descarga donde no se pueda); «Abrir una copia» lo trae a este
+  teléfono o a otro, pregunta antes de reemplazar un carro guardado, y la foto se
+  rehace sola. Safari del iPhone puede borrar lo guardado (ver «Tus reportes»):
+  ahí, si no se abrió desde el ícono, se avisa antes de registrar, y la copia es
+  la salida.
+- **El día del choque, el paso 5 ya está lleno**: el carro A toma la placa y la
+  línea de «Mi carro» («Tomada de «Mi carro», donde la escribiste tú») y se ven
+  las fechas. Se llena por detrás, sin hacer esperar la pantalla. «No iba en este
+  carro» lo deja vacío y no se vuelve a llenar solo en ese reporte. Las fechas
+  son para la persona: **no entran al expediente**.
+- **Vive aparte** de los reportes (`choque-claro-mi-carro`, otra base de
+  IndexedDB): borrar el carro no toca un reporte, y un reporte no lo cambia.
+- **Lo que quedó para después** (PLAN.md, «M1, el diseño»): leer la tarjeta de
+  propiedad con la cámara (espera el sí de Joan para bajar la librería ZXing, y
+  la prueba con su tarjeta), calcular la fecha de la primera tecnomecánica (hoy
+  se da la regla con su ley y el enlace al RUNT), el consejo del aceite y la
+  foto de la factura.
 
 Las fotos de la escena, de los carros y de los daños van en **una sola cadena
 de huellas** por reporte (`reporte-en-curso.js`): la lista de la escena revisa
@@ -649,6 +691,21 @@ Joan: a los 30 s Pages servía la versión `26c800623155`, con los 136 archivos
 idénticos a lo sellado. Contra el sitio publicado pasaron E1 entero (55 de 55) y
 la cámara que no abre (16 de 16: el aviso nuevo, «No hay» sin cámara, saltar, y el
 botón de la foto que vuelve cuando la cámara abre).
+
+**Verificado («Mi carro», 2-dic)** en el Edge sin ventana a 390×844, con un perfil
+nuevo: 67 de 67. La portada sin carro; las tres pantallas con sus errores (sin
+placa, una placa de moto, un modelo de 1890); las fechas; el 3D armado (1,5 a 2,2 s
+sin tarjeta de video) y el color; «Su estado» con la foto guardada y empolvada; el
+.ics con 2 eventos (el seguro vencido no va) y sus líneas en CRLF; el kilometraje;
+el aceite, con un próximo cambio imposible rechazado; el manual; la portada con la
+tarjeta; el paso 5 lleno y «No iba en este carro»; guardar la copia, rechazar un
+archivo cualquiera y abrir otra copia encima (pregunta, y la foto se rehace sola);
+cambiar el color; y borrar. Sin desbordes a 390 px y sin errores en la página ni
+en la consola. El recorrido encontró tres cosas, ya arregladas: la foto que no se
+rehacía al abrir una copia (se comparaba el objeto, y releer la base trae otro), el
+dibujo de «sin foto» que salía junto a la foto (ver «Trampas») y la sombra del
+carro cortada en raya en la tarjeta de la portada. **No se vio aquí** el aviso de
+Safari del iPhone: para verlo habría que disfrazar el navegador, y eso no se hace.
 
 **NO probado en un celular todavía.** GitHub Pages está encendido desde el
 13-nov (todos los archivos llegan, el motor del lector con `application/wasm`).
@@ -783,6 +840,25 @@ Lo de E1 («Antes de mover», 26-nov):
     barras, ¿cabe?
 36. **Quien lo vio**: en «Celular», ¿sale el teclado de números?
 
+Lo de «Mi carro» (M1, 2-dic):
+
+37. **Registrarlo desde Safari y desde el ícono**: desde Safari, ¿sale primero el
+    aviso de que Safari puede borrarlo? Desde el ícono, ¿no sale? Al tocar una
+    fecha, ¿abre la rueda de fechas del iPhone y la fecha queda escrita?
+38. **El 3D del color**: ¿cuánto tarda en armarse (en el PC, 2 s sin tarjeta de
+    video)? ¿Gira con el dedo sin mover la página? Al cambiar el color, ¿cambia?
+    ¿La foto de la portada se ve nítida?
+39. **El calendario desde el ícono**: «Ponerlo en mi calendario» abre la hoja de
+    compartir; ¿sale Calendario? ¿Entran las fechas con sus dos avisos (15 días
+    antes y el día anterior, a las 9 a. m.)? Desde Safari: ¿abre el archivo y
+    pregunta si las agrega?
+40. **La copia**: guardarla en Archivos desde la hoja de compartir, borrar el
+    carro y abrirla con «Abrir una copia»: ¿vuelve con sus fechas y su aceite, y
+    la foto se rehace? Mandarla por WhatsApp a otro teléfono y abrirla allá.
+41. **El día del choque**: empezar un reporte y llegar al paso 5: ¿el carro A ya
+    tiene la placa y la línea, sin esperar? Con «No iba en este carro», ¿se vacía
+    y no vuelve?
+
 ## Lo que la pantalla nunca afirma
 
 - Lo que el mapa no trae dice "Sin dato en el mapa", nunca "no había". La
@@ -799,8 +875,8 @@ Lo de E1 («Antes de mover», 26-nov):
 - **«Creo que alguien manejaba borracho» es una sospecha de la persona**, y así
   sale escrita. No pregunta quién, no lo prueba y lo dice en el expediente: la
   prueba la hace la autoridad.
-- **«Ya abre sin señal» solo sale cuando los 73 archivos están guardados y
-  comprobados.** Mientras tanto dice en qué va, y lo que sí necesita internet
+- **«Ya abre sin señal» solo sale cuando todos los archivos de la lista están
+  guardados y comprobados.** Mientras tanto dice en qué va, y lo que sí necesita internet
   está escrito en la misma pantalla.
 - El clima es de un **modelo**, no de una estación al lado de la vía.
 - Para analizar, el punto se consulta en Overpass y Open-Meteo y el mapa se
@@ -833,6 +909,13 @@ Lo de E1 («Antes de mover», 26-nov):
   «responsable», ni colores de culpa (A y B llevan el color de su letra). Su
   primera hoja dice lo que NO afirma, y lo declarado va como declarado:
   «según la persona», «SIN revisar».
+- **«Mi carro» no consulta el RUNT ni sabe si el SOAT se pagó**: las fechas son
+  las que escribió la persona, y «Su estado» lo dice. La fecha de la primera
+  tecnomecánica no se calcula: se da la regla con su ley y el enlace al RUNT.
+- **La app no recomienda un aceite**: lo del manual lo escribió la persona, y así
+  sale («Lo escribiste tú»).
+- **El carro en 3D de «Mi carro» es la forma de su carrocería con las medidas de
+  su línea, no la copia exacta**: lo dice debajo del 3D.
 
 ## Cuentas y roles (fase 2, en construcción desde el sáb 14-nov)
 
@@ -900,7 +983,13 @@ sale como defecto. Si no, una función rota se leería como «no tiene permiso»
 | `.gitattributes` | Todo con LF: con CRLF, la huella de este PC no sería la del archivo publicado (ver «Trampas»). |
 | `js/sin-senal.js` | Enciende el service worker y dice en qué va: bajando, lista, no se pudo, hay versión nueva. |
 | `js/instalacion.js` | **Puro.** En qué navegador está la persona, qué se le ofrece para agregarla a inicio y qué se le dice de lo guardado (Safari, ícono o Android). |
-| `js/pantalla-inicio.js` | La portada: el 123 que deja detrás a los heridos y la versión nueva. |
+| `js/pantalla-inicio.js` | La portada: el 123 que deja detrás a los heridos, la versión nueva y la tarjeta de «Mi carro» (su foto, su nombre, su placa y lo más urgente). |
+| `js/mi-carro.js` | **Puro.** «Mi carro»: limpiar lo que escribe la persona (placa, línea, fechas, color, aceite, manual), el estado de cada fecha y del aceite, lo más urgente para la portada, la copia en .json y llenar el carro A del paso 5. |
+| `js/mi-carro-bd.js` | Su base en IndexedDB, aparte de los reportes (`choque-claro-mi-carro`), con la conexión que se rehace de `conexion-bd.js` (iOS la cierra por detrás). Avisa a las pantallas cuando el carro cambia. |
+| `js/calendario-ics.js` | **Puro.** El .ics (RFC 5545): eventos de día entero con dos avisos, líneas plegadas a 75 bytes y CRLF. |
+| `js/visor-mi-carro.js` | El 3D de «Mi carro» (el carro nuevo de `js/generico/` con la luz y la pose del boceto) y su foto en PNG. Se baja solo al registrar o cambiar el color: la portada no lo carga. |
+| `js/pantalla-mi-carro.js` | Las pantallas de «Mi carro»: registrarlo en tres pasos, su estado, el calendario, el kilometraje, la copia y borrarlo. |
+| `js/pantalla-aceite.js` | «Aceite»: el último cambio, los anteriores y lo que dice el manual. |
 | `js/pantalla-agregar.js` | «Tenerla en tu teléfono»: los pasos de su teléfono y si ya abre sin señal. |
 | `js/antes.js` | **Puro.** «Antes de mover los carros»: las dos preguntas, lo que dice la ley con cada respuesta y cómo sale al reporte. |
 | `js/pantalla-antes.js` | Esas preguntas en pantalla, guardadas en el reporte en curso. |
@@ -926,7 +1015,7 @@ sale como defecto. Si no, una función rota se leería como «no tiene permiso»
 | `js/pantalla-zona-3d.js` | La página: lee el punto de la dirección, analiza la vía (el ejemplo, guardado) y lee las fotos de la escena, el croquis, la línea y los daños de cada carro. Arma el 3D de Google si hay clave. Si no hay clave, o si Google falla, arma la maqueta abierta con relieve, sombreado, cielo, el asfalto del tramo y las capas; y con croquis, monta la recreación. |
 | `js/recreacion.js` | **Puro.** La recreación: las flechas suavizadas que pasan por la pose del croquis, todos a la misma rapidez (o cada uno a su ritmo si así no se alcanzan), el primer toque de los contornos (el golpe), el fotograma de cualquier momento y el del croquis, las dos cámaras (la que sigue a un carro, promediada, y el encuadre de todos), el sello del mapa y lo que se dice en palabras. |
 | `js/maqueta-carros.js` | Los carros de la recreación dentro del mapa de MapLibre (una capa propia con Three.js, en su mismo WebGL): el carro nuevo del Taller (`js/generico/`) sobre el relieve, inclinado con la pendiente, con la mancha de contacto debajo y las piezas dañadas encendidas en el golpe, del color de su daño (más claro si se parece al del carro). |
-| `js/generico/` | **Copiados del Taller** (commit 502b836, el 16-nov) sin más cambio que el encabezado: el carro nuevo (jaula subdividida, rines, faros, espejos, juntas) y su laca calibrada. Lo usa solo la recreación; los cambios que necesita la maqueta van en `maqueta-carros.js`. |
+| `js/generico/` | **Copiados del Taller** (commit 502b836, el 16-nov) sin más cambio que el encabezado: el carro nuevo (jaula subdividida, rines, faros, espejos, juntas) y su laca calibrada. Lo usan la recreación y «Mi carro» (`visor-mi-carro.js`); los cambios que necesita la maqueta van en `maqueta-carros.js`. |
 | `js/diferencia-de-color.js` | **Puro.** Qué tan distintos se ven dos colores (CIEDE2000): decide cuándo el color de un daño se parece demasiado al del carro. |
 | `js/pantalla-recreacion.js` | Los controles de la recreación: reproducir (también encima del mapa), la línea de tiempo, lento, las cámaras con su entrada suave, las letras de los carros y quién manda en la cámara (la película, los botones de la zona o el dedo). |
 | `js/pantalla-vista-realista.js` | El botón de la vista realista, el sello encima del mapa y los textos; en el ejemplo la enciende sola (si el teléfono no pide ahorrar datos). |
@@ -962,8 +1051,8 @@ sale como defecto. Si no, una función rota se leería como «no tiene permiso»
 | `js/reporte-en-curso.js` | El reporte que comparten las tres pantallas de fotos: una sola copia de la cadena, `agregarFoto` (reduce, sella y guarda), `revisarCadena`, `guardarDatos` (carros y daños), `abrir` uno guardado y la lista para «Tus reportes». Lo que se estaba guardando al cambiar de reporte no pisa al nuevo. |
 | `js/reportes.js` | **Puro.** «Tus reportes»: qué dice cada fila (el día, la calle, el sello, lo primero que falta, a qué paso lleva), cuáles no se listan y cuál va en el renglón del inicio. |
 | `js/pantalla-reportes.js` | El renglón del inicio y la pantalla con todos los reportes. |
-| `js/pantalla-carros.js` | "Los carros": la lista, un carro (sus fotos, la placa y la línea) y la cámara con la silueta. Lee la placa por detrás después de la foto. |
-| `js/carros.js` | **Puro.** Los carros del reporte, los nombres de las 8 tomas, los textos de la vuelta al carro, la placa (formato, propuesta, escrita, sin placa) y la tarjeta de cada carro. |
+| `js/pantalla-carros.js` | "Los carros": la lista, un carro (sus fotos, la placa y la línea) y la cámara con la silueta. Lee la placa por detrás después de la foto. Con «Mi carro», llena el carro A por detrás y muestra «Tu carro ya está». |
+| `js/carros.js` | **Puro.** Los carros del reporte, los nombres de las 8 tomas, los textos de la vuelta al carro, la placa (formato, propuesta, escrita, tomada de «Mi carro», sin placa) y la tarjeta de cada carro. |
 | `js/lector-de-placa.js` | La placa de una foto del video: el lector del taller y, si no está seguro, una segunda pasada con más margen alrededor de la placa (ver «Trampas»). |
 | `js/silueta.js`, `js/siluetas-3d.js` | La silueta guía: dónde se para la cámara en cada toma y el contorno de la mancha (puro); y las 8 imágenes dibujadas una vez con Three.js. |
 | `js/pantalla-danos.js` | "Los daños": el carro 3D, la hoja de la pieza, la lista de lo marcado, la lista de piezas y la cámara de la foto de cerca. |
@@ -1208,6 +1297,19 @@ sale como defecto. Si no, una función rota se leería como «no tiene permiso»
   el clima. Cada uno revisa de qué reporte era antes de escribir
   (`deReporte` en los carros, `reinicios` en el paso 3, `lugar.de` en
   `app.js`). Ninguna prueba lo veía: se encontró leyendo el código.
+- **Un `<svg>` no se esconde con `.hidden = true`** (2-dic): `hidden` es una
+  propiedad de los elementos HTML; en un SVG, asignarla no hace nada y no da
+  error. El dibujo de «sin foto» salía junto a la foto del carro, y ninguna
+  comprobación lo vio: lo vio el pantallazo. `toggleAttribute('hidden', …)` vale
+  en los dos.
+- **Releer la base trae otro objeto** (2-dic): «Mi carro» comparaba
+  `miCarro.actual() !== carro` para saber si el carro cambió mientras se le hacía
+  la foto, y cualquier `cargar({ deNuevo: true })` la descartaba. Ahora se compara
+  lo que la foto pinta (carrocería, medidas, color y placa).
+- **La foto de un lienzo WebGL se copia en la misma tarea en que se pinta**
+  (2-dic): sin `preserveDrawingBuffer`, en la tarea siguiente el lienzo puede
+  estar en blanco. `visor-mi-carro.js` pinta a 960×608, copia a un canvas 2D y
+  vuelve al tamaño de la pantalla sin que se vea ese cuadro.
 
 ## Licencias de terceros
 
