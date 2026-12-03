@@ -707,6 +707,12 @@ dibujo de «sin foto» que salía junto a la foto (ver «Trampas») y la sombra 
 carro cortada en raya en la tarjeta de la portada. **No se vio aquí** el aviso de
 Safari del iPhone: para verlo habría que disfrazar el navegador, y eso no se hace.
 
+**«Mi carro», publicado el jue 3-dic (`f335243`)** con el «Sí, publícalo» de Joan:
+a más tardar 72 s después de subirlo, Pages servía la versión `6810b2833a37`, con
+los 142 archivos idénticos a lo sellado. Contra el sitio publicado pasó el
+recorrido entero de «Mi carro» (69 de 69: el de arriba, más la versión servida y
+el service worker listo, con cada archivo comprobado por su huella).
+
 **NO probado en un celular todavía.** GitHub Pages está encendido desde el
 13-nov (todos los archivos llegan, el motor del lector con `application/wasm`).
 Ver «Lo que falta probar en el iPhone».
