@@ -717,15 +717,20 @@ los 142 archivos idénticos a lo sellado. Contra el sitio publicado pasó el
 recorrido entero de «Mi carro» (69 de 69: el de arriba, más la versión servida y
 el service worker listo, con cada archivo comprobado por su huella).
 
-**El aviso del calendario como un día propio (26-dic), SIN PUBLICAR todavía**: en
-el Chrome sin ventana, 34 de 34, con el teléfono de cada caso (iPhone, iPhone desde
-el ícono, Android a 412 y a 360 px) pasado a la pantalla en su `ventana`, sin
-disfrazar el navegador, y el computador a 1440 px. El .ics que se baja trae dos
-eventos por fecha con una alarma cada uno; cancelar la hoja de compartir no deja
-dicho que las fechas quedaron; los enlaces solo salen en Android, van sin la placa y
-se borran al volver de cambiar las fechas. Con datos inventados, el enlace llega a la
-entrada de Google con el aviso completo. **Ningún teléfono de verdad lo ha abierto**
-(puntos 39 y 42).
+**El aviso del calendario como un día propio, publicado el sáb 26-dic (`6635e68`)**
+con el «publica» de Joan: a los 51 s Pages servía la versión `cddc4e20b244`, con los
+142 archivos idénticos a lo sellado. Contra el sitio publicado, en el Chrome sin
+ventana, 34 de 34, con el teléfono de cada caso (iPhone, iPhone desde el ícono,
+Android a 412 y a 360 px) pasado a la pantalla en su `ventana`, sin disfrazar el
+navegador, y el computador a 1440 px. El .ics que se baja trae dos eventos por fecha
+con una alarma cada uno; cancelar la hoja de compartir no deja dicho que las fechas
+quedaron; los enlaces solo salen en Android, van sin la placa y se borran al volver de
+cambiar las fechas. El sitio quedó guardado para abrir sin señal (90 archivos) y abrió
+con la red cortada. Con las dos versiones en este PC, el paso de la del 3-dic a esta
+(10 de 10): la portada ofrece «Actualizar», hasta tocarlo sigue entera la de antes, y
+al tocarlo entra la nueva con el carro y sus fechas. Con datos inventados, el enlace
+llega a la entrada de Google con el aviso completo. **Ningún teléfono de verdad lo ha
+abierto** (puntos 39 y 42).
 
 **NO probado en un celular todavía.** GitHub Pages está encendido desde el
 13-nov (todos los archivos llegan, el motor del lector con `application/wasm`).
@@ -860,7 +865,8 @@ Lo de E1 («Antes de mover», 26-nov):
     barras, ¿cabe?
 36. **Quien lo vio**: en «Celular», ¿sale el teclado de números?
 
-Lo de «Mi carro» (M1, 2-dic):
+Lo de «Mi carro» (M1, 2-dic). Si la app ya estaba en el teléfono, primero se toca
+«Actualizar» en el inicio: sin eso sigue la versión de antes.
 
 37. **Registrarlo desde Safari y desde el ícono**: desde Safari, ¿sale primero el
     aviso de que Safari puede borrarlo? Desde el ícono, ¿no sale? Al tocar una
@@ -1348,6 +1354,10 @@ sale como defecto. Si no, una función rota se leería como «no tiene permiso»
   publicó el 3-dic con un solo evento por papel y dos alarmas adentro: sin ellas se
   veía solo el día en que ya se venció. Lo que tiene que verse va como un evento
   propio, y cada evento lleva una sola alarma.
+- **«Entry already exists» no es de la app** (26-dic): en un Chrome de prueba con el
+  perfil en una carpeta larga, el service worker no se instala y la caché queda en 0
+  archivos. Windows no deja pasar de 260 letras y la del perfil llegaba a 265; con una
+  carpeta corta se guardaron los 90. El error habla de otra cosa.
 
 ## Licencias de terceros
 
