@@ -87,7 +87,7 @@ test('la escena y los carros: las fotos vigentes, lo que falta y la placa como s
   const [a, b] = modelo.carros;
   assert.equal(a.fotos.length, 8);
   assert.equal(a.faltan, '');
-  assert.deepEqual(a.placa, { texto: placaParaMostrar('JRK245'), detalle: a.placa.detalle, revisada: true });
+  assert.deepEqual(a.placa, { texto: placaParaMostrar('HRK535'), detalle: a.placa.detalle, revisada: true });
   assert.equal(a.linea, `${textoDeLaLinea(CARROS[0].linea)} (hatchback), según la persona`);
 
   assert.equal(b.fotos.length, 6);
@@ -121,7 +121,7 @@ test('el resumen y la cadena cuentan todas las fotos; la repetida va al anexo, n
   const valor = (etiqueta) => modelo.resumen.find((f) => f.etiqueta === etiqueta)?.valor;
   assert.equal(valor('El choque'), fechaYHora(HORA_DEL_CHOQUE));
   assert.match(valor('Dónde'), /Verjones/);
-  assert.equal(valor('Carro A'), `el tuyo · ${placaParaMostrar('JRK245')} · ${textoDeLaLinea(CARROS[0].linea)}`);
+  assert.equal(valor('Carro A'), `el tuyo · ${placaParaMostrar('HRK535')} · ${textoDeLaLinea(CARROS[0].linea)}`);
   assert.equal(valor('Fotos'), '26 fotos en la cadena: 8 de la escena, 8 del carro A, 6 del carro B y 3 de los daños (1 en el anexo)');
   assert.equal(valor('Daños'), 'A: 3 piezas · B: 1 pieza');
   assert.equal(valor('Croquis'), tituloDelCaso('frente'));

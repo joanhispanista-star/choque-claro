@@ -117,12 +117,12 @@ test('las letras parten el amarillo en tiras y el cierre las vuelve a juntar; un
 });
 
 test('textoAPlaca saca la placa del texto del OCR, corrige confusiones por posición y acepta motos', () => {
-  assert.equal(textoAPlaca('JRX 248'), 'JRX248');
-  assert.equal(textoAPlaca('jrx-248'), 'JRX248');
-  assert.equal(textoAPlaca('COLOMBIA JRX248 FUNZA'), 'JRX248');
+  assert.equal(textoAPlaca('HRX 536'), 'HRX536');
+  assert.equal(textoAPlaca('hrx-536'), 'HRX536');
+  assert.equal(textoAPlaca('COLOMBIA HRX536 BOGOTA'), 'HRX536');
   // 0 en sitio de letra es O; O en sitio de número es 0; 1/I, 8/B, 5/S.
-  assert.equal(textoAPlaca('0RX 2O8'), 'ORX208');
-  assert.equal(textoAPlaca('JRX 2I8'), 'JRX218');
+  assert.equal(textoAPlaca('0RX 5O6'), 'ORX506');
+  assert.equal(textoAPlaca('HRX 5I6'), 'HRX516');
   assert.equal(textoAPlaca('8RX 5S8'), 'BRX558');
   // Moto: dos números y una letra al final.
   assert.equal(textoAPlaca('ABC 12D'), 'ABC12D');
@@ -130,7 +130,7 @@ test('textoAPlaca saca la placa del texto del OCR, corrige confusiones por posic
   assert.equal(textoAPlaca('12345678'), '');
   assert.equal(textoAPlaca('CAPTIVA'), '');
   assert.equal(textoAPlaca(''), '');
-  assert.equal(textoAPlaca('JR'), '');
+  assert.equal(textoAPlaca('HR'), '');
 });
 
 test('binarizarPlaca separa letras oscuras de fondo amarillo con Otsu', () => {

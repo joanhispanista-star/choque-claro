@@ -201,7 +201,7 @@ export function estadoDeLaPlaca(carro, { leyendo = false } = {}) {
   }
   const ultimo = placa.intentos[placa.intentos.length - 1];
   if (ultimo) {
-    // Lo que se alcanzó a leer ("JRK24") va en el campo, para completarlo.
+    // Lo que se alcanzó a leer ("ABC12") va en el campo, para completarlo.
     const crudo = normalizarPlaca(ultimo.crudo);
     const motivo = {
       'sin-placa-en-la-foto': `No se encontró una placa amarilla ${DE_LA_FOTO[ultimo.sector] ?? 'en la foto'}.`,

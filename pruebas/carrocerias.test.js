@@ -130,7 +130,7 @@ test('la camioneta lleva la cabina delante del eje trasero y el platón detrás'
 
 test('el carro acepta el número de la placa y en Node (sin canvas) la deja amarilla lisa', () => {
   for (const tipo of TIPOS) {
-    const carro = construirCarro({ carroceria: tipo, placa: 'JRX 248' });
+    const carro = construirCarro({ carroceria: tipo, placa: 'HRX 536' });
     const placas = [];
     carro.grupo.traverse((o) => {
       if (o.name === 'placa') placas.push(o);

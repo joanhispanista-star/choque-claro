@@ -6,12 +6,13 @@
 // como cámara): el video llega en YUV 4:2:0, como en un celular, con el color
 // a media resolución, y la mancha amarilla de la placa sale un poco más chica
 // que en la foto original. Con las esquinas justas el lector cortó el último
-// carácter y leyó "JRK24" (5 de 6). Ampliando las esquinas leyó:
-//   1,04 × 1,04 → JRK241 (confianza 0,43)    1,16 × 1,08 → JRK246 (0,78)
-//   1,12 × 1,06 → JRK240 (0,64)              1,20 × 1,10 → JRK248 (0,95)
-//                                            1,25 × 1,12 → JRK248 (0,99)
-// En el taller, de la foto original, leyó JRK248 sin margen. La placa es
-// JRX248: la X a 30° sale K, y por eso lo leído siempre lo revisa la persona.
+// carácter (leyó 5 de 6). Ampliando las esquinas, ese último número salió:
+//   1,04 × 1,04 → mal (confianza 0,43)       1,16 × 1,08 → mal (0,78)
+//   1,12 × 1,06 → mal (0,64)                 1,20 × 1,10 → bien (0,95)
+//                                            1,25 × 1,12 → bien (0,99)
+// En el taller, de la foto original, salió bien sin margen. En todas leyó K
+// donde la placa dice X (a 30° se parecen), y por eso lo leído siempre lo
+// revisa la persona. La placa no va escrita aquí: el repositorio es público.
 //
 // Regla: si la primera lectura es una placa y el lector está seguro, se queda
 // esa (es la que midió el taller con 60 placas). Si no, se prueban los márgenes

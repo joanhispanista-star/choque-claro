@@ -17,7 +17,7 @@
 // Medido el 16-oct-2026: con 60 placas colombianas de ejemplo (del mismo
 // proyecto) lee bien 56 en unos 8 ms cada una en el PC; las que falla son
 // de un carácter (6 por 8, M por W). Con la foto de la Captiva de Joan
-// (placa de tres cuartos, a 30°) lee "JRK248" por JRX248: la X en ángulo
+// (placa de tres cuartos, a 30°) lee mal una letra: la X en ángulo
 // le parece K, igual que a Tesseract (que se probó y se descartó: 23 MB y
 // peor). Por eso lo leído se muestra como propuesta ("Placa leída de la
 // foto: revísala") y nunca se guarda sin que la persona la vea.
@@ -150,7 +150,7 @@ export async function ubicarPlaca(archivo) {
 
 // Lee la placa: endereza por las esquinas desde la foto a buena
 // resolución y la manda al modelo; si lo leído no parece placa, prueba
-// con la versión en blanco y negro. Devuelve { placa: 'JRX248' | '',
+// con la versión en blanco y negro. Devuelve { placa: 'ABC123' | '',
 // crudo, confianza, milisegundos } o null si no hay placa en la foto.
 export async function leerPlacaDeFoto(archivo, ubicacion = null, alAvanzar = () => {}) {
   const inicio = performance.now();

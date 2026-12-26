@@ -133,7 +133,7 @@ test('la base de las puertas es una losa clara a la altura del estribo, dentro d
 });
 
 test('la placa mide como la colombiana y es más clara que la chapa amarilla de antes', () => {
-  const carro = construirCarro({ placa: 'JRX 248' });
+  const carro = construirCarro({ placa: 'HRX 536' });
   const placas = [];
   carro.grupo.traverse((o) => {
     if (o.name === 'placa') placas.push(o);

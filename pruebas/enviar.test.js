@@ -33,7 +33,7 @@ test('el reporte de prueba: lo completo, y lo que falta dicho con el número', a
   assert.equal(i.lugar.completo, true);
   assert.equal(i.lugar.detalle, `${reporte.lugar.via.nombre} · ${fechaYHora(HORA_DEL_CHOQUE)}`);
   assert.deepEqual([i.escena.detalle, i.escena.completo], ['8 de 8 fotos.', true]);
-  assert.equal(i['carro-A'].detalle, `8 de 8 fotos · placa ${placaParaMostrar('JRK245')} · ${textoDeLaLinea(CARROS[0].linea)}.`);
+  assert.equal(i['carro-A'].detalle, `8 de 8 fotos · placa ${placaParaMostrar('HRK535')} · ${textoDeLaLinea(CARROS[0].linea)}.`);
   assert.equal(i['carro-A'].completo, true);
   // B: le faltan dos tomas y la placa que leyó la app nadie la revisó.
   assert.equal(i['carro-B'].detalle, `6 de 8 fotos · placa ${placaParaMostrar('HTX918')} sin revisar · ${textoDeLaLinea(CARROS[1].linea)}.`);
@@ -105,7 +105,7 @@ test('el mensaje de WhatsApp: número, huella completa, el choque y los carros c
   assert.equal(lineas[2], `Huella SHA-256: ${sello.huella}`);
   assert.match(sello.huella, /^[0-9a-f]{64}$/);
   assert.equal(lineas[3], `El choque: ${fechaYHora(HORA_DEL_CHOQUE)}, en ${reporte.lugar.via.nombre}.`);
-  assert.equal(lineas[4], `Carros: A ${placaParaMostrar('JRK245')} (${textoDeLaLinea(CARROS[0].linea)}); B placa sin revisar (${textoDeLaLinea(CARROS[1].linea)}).`);
+  assert.equal(lineas[4], `Carros: A ${placaParaMostrar('HRK535')} (${textoDeLaLinea(CARROS[0].linea)}); B placa sin revisar (${textoDeLaLinea(CARROS[1].linea)}).`);
   assert.equal(lineas[5], 'El expediente completo, con las 26 fotos, va en PDF.');
   assert.ok(!texto.includes('..'));
 

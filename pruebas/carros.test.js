@@ -96,7 +96,7 @@ test('la placa se normaliza, se reconoce el formato y se muestra como en la call
   assert.equal(formatoDePlaca('abc 12d'), 'moto');
   assert.equal(formatoDePlaca('R12345'), 'otra');
   assert.equal(formatoDePlaca(''), 'vacia');
-  assert.equal(placaParaMostrar('jrx248'), 'JRX 248');
+  assert.equal(placaParaMostrar('hrx536'), 'HRX 536');
   assert.equal(placaParaMostrar('ABC12D'), 'ABC 12D');
   assert.equal(placaParaMostrar('R12345'), 'R12345');
 });
@@ -113,8 +113,8 @@ test('se lee de la foto del frente o de la de atrás, una vez, y nunca sobre lo 
   assert.equal(debeLeerLaPlaca(sinPlacaAlFrente, SECTOR_DE_ATRAS), true);
   assert.match(estadoDeLaPlaca(sinPlacaAlFrente).detalle, /No se encontró una placa amarilla de la foto del frente\. Se va a probar con la foto de atrás/);
   // Atrás sí: queda como propuesta, sin texto definitivo.
-  const leida = conLecturaDePlaca(sinPlacaAlFrente, { registro: { sector: 4, huella: 'h4' }, resultado: { placa: 'JRX248', crudo: 'JRX248', confianza: 0.91234, milisegundos: 8 }, cuando: CUANDO });
-  assert.deepEqual(leida.placa.lectura, { texto: 'JRX248', sector: 4, foto: 'h4', confianza: 0.912 });
+  const leida = conLecturaDePlaca(sinPlacaAlFrente, { registro: { sector: 4, huella: 'h4' }, resultado: { placa: 'HRX536', crudo: 'HRX536', confianza: 0.91234, milisegundos: 8 }, cuando: CUANDO });
+  assert.deepEqual(leida.placa.lectura, { texto: 'HRX536', sector: 4, foto: 'h4', confianza: 0.912 });
   assert.equal(leida.placa.texto, '');
   assert.equal(leida.placa.fuente, null);
   assert.equal(estadoDeLaPlaca(leida).tipo, 'propuesta');
@@ -122,9 +122,9 @@ test('se lee de la foto del frente o de la de atrás, una vez, y nunca sobre lo 
   assert.equal(debeLeerLaPlaca(leida, SECTOR_DEL_FRENTE), false);
   // La persona dice que sí.
   const confirmada = confirmarPlacaLeida(leida);
-  assert.equal(confirmada.placa.texto, 'JRX248');
+  assert.equal(confirmada.placa.texto, 'HRX536');
   assert.equal(confirmada.placa.fuente, 'leida');
-  assert.deepEqual(estadoDeLaPlaca(confirmada), { tipo: 'lista', texto: 'JRX248', detalle: 'Leída de la foto de atrás y revisada por ti.' });
+  assert.deepEqual(estadoDeLaPlaca(confirmada), { tipo: 'lista', texto: 'HRX536', detalle: 'Leída de la foto de atrás y revisada por ti.' });
   // Una lectura que llega después de que la persona escribió la placa no la pisa.
   const escrita = conPlacaEscrita(carro, 'abc123').carro;
   const tarde = conLecturaDePlaca(escrita, { registro: { sector: 0, huella: 'h0' }, resultado: { placa: 'ABC128', crudo: 'ABC128', confianza: 0.5, milisegundos: 9 }, cuando: CUANDO });
@@ -134,10 +134,10 @@ test('se lee de la foto del frente o de la de atrás, una vez, y nunca sobre lo 
 });
 
 test('corregir lo leído deja constancia de lo que había leído la app', () => {
-  const leida = conLecturaDePlaca(carroNuevo('B'), { registro: { sector: 0, huella: 'h0' }, resultado: { placa: 'JRK248', crudo: 'JRK248', confianza: 0.6, milisegundos: 8 }, cuando: CUANDO });
-  const { carro, aviso } = conPlacaEscrita(leida, 'jrx 248');
+  const leida = conLecturaDePlaca(carroNuevo('B'), { registro: { sector: 0, huella: 'h0' }, resultado: { placa: 'HRK536', crudo: 'HRK536', confianza: 0.6, milisegundos: 8 }, cuando: CUANDO });
+  const { carro, aviso } = conPlacaEscrita(leida, 'hrx 536');
   assert.equal(aviso, null);
-  assert.deepEqual(estadoDeLaPlaca(carro), { tipo: 'lista', texto: 'JRX248', detalle: 'Escrita por ti. La app había leído JRK 248.' });
+  assert.deepEqual(estadoDeLaPlaca(carro), { tipo: 'lista', texto: 'HRX536', detalle: 'Escrita por ti. La app había leído HRK 536.' });
   // Lo que no parece placa colombiana se guarda igual, con aviso; vacío no.
   assert.match(conPlacaEscrita(carroNuevo('B'), 'R12345').aviso, /No parece una placa colombiana/);
   assert.equal(conPlacaEscrita(carroNuevo('B'), 'R12345').carro.placa.texto, 'R12345');

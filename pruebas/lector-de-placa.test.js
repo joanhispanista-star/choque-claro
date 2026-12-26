@@ -17,14 +17,14 @@ test('ampliar las esquinas las aleja de su centro, y nunca fuera de la foto', ()
 });
 
 test('gana la placa válida más segura; si no hay, la que más leyó', () => {
-  // Lo medido con la Captiva el 13-nov-2026.
+  // Las confianzas son las medidas con la Captiva el 13-nov-2026; la placa es inventada.
   const lecturas = [
-    { placa: '', crudo: 'JRK24', confianza: 0.861 },
-    { placa: 'JRK240', crudo: 'JRK240', confianza: 0.643 },
-    { placa: 'JRK248', crudo: 'JRK248', confianza: 0.949 },
-    { placa: 'JRK248', crudo: 'JRK248', confianza: 0.988 },
+    { placa: '', crudo: 'HRK53', confianza: 0.861 },
+    { placa: 'HRK530', crudo: 'HRK530', confianza: 0.643 },
+    { placa: 'HRK536', crudo: 'HRK536', confianza: 0.949 },
+    { placa: 'HRK536', crudo: 'HRK536', confianza: 0.988 },
   ];
   assert.equal(mejorLectura(lecturas).confianza, 0.988);
-  assert.equal(mejorLectura([null, { placa: '', crudo: 'JR', confianza: 0.9 }, { placa: '', crudo: 'JRK24', confianza: 0.5 }]).crudo, 'JRK24');
+  assert.equal(mejorLectura([null, { placa: '', crudo: 'HR', confianza: 0.9 }, { placa: '', crudo: 'HRK53', confianza: 0.5 }]).crudo, 'HRK53');
   assert.equal(mejorLectura([null, null]), null);
 });

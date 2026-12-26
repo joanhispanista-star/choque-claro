@@ -23,7 +23,7 @@ export function analisisDelEjemplo() {
 }
 
 export const CARROS = [
-  { letra: 'A', quien: 'tuyo', placa: { texto: 'JRK245', fuente: 'leida', lectura: { texto: 'JRK245', sector: 0, foto: 'x', confianza: 0.93 }, intentos: [] }, linea: { marca: 'Kia', linea: 'Picanto', carroceria: 'hatchback', medidas: { largo: 3595, ancho: 1595, alto: 1485, entreEjes: 2400 } } },
+  { letra: 'A', quien: 'tuyo', placa: { texto: 'HRK535', fuente: 'leida', lectura: { texto: 'HRK535', sector: 0, foto: 'x', confianza: 0.93 }, intentos: [] }, linea: { marca: 'Kia', linea: 'Picanto', carroceria: 'hatchback', medidas: { largo: 3595, ancho: 1595, alto: 1485, entreEjes: 2400 } } },
   { letra: 'B', quien: 'otro', placa: { texto: '', fuente: null, lectura: { texto: 'HTX918', sector: 4, foto: 'y', confianza: 0.81 }, intentos: [] }, linea: { marca: 'Chevrolet', linea: 'Captiva', carroceria: 'suv', medidas: { largo: 4673, ancho: 1849, alto: 1756, entreEjes: 2707 } } },
 ];
 

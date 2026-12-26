@@ -25,7 +25,7 @@ test('no se listan los reportes que se crearon solos y nadie llenó', () => {
   assert.equal(reporteVacio({ id: 'r1', fotos: 1 }), false);
   assert.equal(reporteVacio({ id: 'r1', fotos: 0, lugar: { punto: { lat: 4.6, lon: -74.1 } } }), false);
   assert.equal(reporteVacio({ id: 'r1', fotos: 0, antes: { embriaguez: 'si', hora: null } }), false, 'lo que dijo antes de mover es suyo');
-  assert.equal(reporteVacio({ id: 'r1', fotos: 0, carros: [{ ...carroNuevo('A', 'tuyo'), placa: { texto: 'JRK245', fuente: 'escrita', lectura: null, intentos: [] } }] }), false);
+  assert.equal(reporteVacio({ id: 'r1', fotos: 0, carros: [{ ...carroNuevo('A', 'tuyo'), placa: { texto: 'HRK535', fuente: 'escrita', lectura: null, intentos: [] } }] }), false);
   assert.equal(reporteVacio({ id: 'r1', fotos: 0, danos: [DANOS[0]] }), false);
   assert.deepEqual(reportesConAlgo([{ id: 'a', fotos: 0 }, { id: 'b', fotos: 3 }]).map((r) => r.id), ['b']);
 });

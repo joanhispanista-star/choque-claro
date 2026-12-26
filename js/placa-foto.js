@@ -347,7 +347,7 @@ export function textoAPlaca(texto) {
   const limpio = String(texto || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (limpio.length < 6) return '';
   // Se prueba cada ventana de seis caracteres (el OCR mete basura al
-  // lado: el marco, "FUNZA", "COLOMBIA") y gana la que menos corrige.
+  // lado: el marco, el municipio, "COLOMBIA") y gana la que menos corrige.
   let mejor = '';
   let menosCambios = Infinity;
   for (let i = 0; i + 6 <= limpio.length; i++) {

@@ -367,7 +367,7 @@ Los 8 pasos:
      propuesta («Revísala: el lector puede confundir una letra») hasta que la
      persona toca «Sí, es esa» o «Corregir». Si lo escribe ella, queda «Escrita
      por ti. La app había leído…». También «No tiene placa». Lo leído a medias
-     («JRK24») va al campo para completarlo. La primera lectura baja el lector
+     («ABC12») va al campo para completarlo. La primera lectura baja el lector
      (17 MB) y la pantalla lo dice.
    - **Marca y línea, opcionales**, del catálogo del Taller (1.137 líneas):
      con la línea, el carro de los daños sale con su carrocería y sus medidas.
@@ -623,7 +623,7 @@ errores en la consola. El arnés vive fuera del repo (copia de
 con la foto de la Captiva de Joan como cámara de mentira (1600×1080), GPS
 fijado y una brújula de iPhone de mentira: 46 de 46. La vuelta al carro A con
 la silueta del frente y la del lado derecho; la placa leída de la foto del
-frente (JRK248, confianza 0,988, 0,8 s; la de verdad es JRX248) y confirmada;
+frente (con la X leída como K; confianza 0,988, 0,8 s) y confirmada;
 la línea del catálogo; el carro B a medias con «Terminar con las que hay», lo
 que falta y la placa corregida a mano; agregar y quitar un carro; el 3D, el
 toque en el bómper, el tipo, la foto de cerca sellada con carro, pieza y tipo;
@@ -1113,6 +1113,7 @@ sale como defecto. Si no, una función rota se leería como «no tiene permiso»
 | `js/permisos.js` | **Puro.** Quién puede qué cuando haya cuentas (fase 2): seis roles, doce acciones y el motivo del no en español. No protege nada: la pantalla lo usa para mostrar solo los botones que la base va a aceptar. |
 | `supabase/migrations/20261114150000_fase2_roles.sql` | La base de las cuentas: tablas, RLS, las funciones que dejan rastro y el almacenamiento de las fotos. Idempotente. Al pie, la consulta para verificar que se aplicó (las seis en true). **Sin aplicar todavía.** |
 | `pruebas/roles-postgres.test.js`, `pruebas/supabase-de-mentira.sql` | La migración corrida en PGlite (Postgres dentro de Node, solo para pruebas) sobre un Supabase de mentira que imita sus roles, `auth.uid()`, el almacenamiento y sus permisos por defecto abiertos. |
+| `pruebas/placa-privada.test.js` | La placa del carro de Joan no se escribe en el repositorio, que es público: en los ejemplos y en las pruebas va una inventada (`HRX536`; `HRK536` donde se prueba que el lector la leyó mal). La de verdad está en `TallerPintura/pruebas/fotos-reconocer/captiva-joan.placa.txt`, fuera de git: esta prueba la busca, entera o con un número de menos, en todo lo que va a git, y falla si vuelve a entrar. Donde ese archivo no está, se salta. |
 | `pruebas/` | `node --test`; `datos/` tiene tres respuestas reales de Overpass (ODbL), una de ellas la del ejemplo viejo de la curva. La base del teléfono se simula con `fake-indexeddb` (solo para pruebas). `reporte-de-prueba.js` arma un reporte entero para el paso 8 (la curva del ejemplo, 26 fotos, una repetida, B a medias) y `jpeg-de-prueba.js`, JPEG mínimos válidos. |
 
 ## Trampas que ya mordieron
@@ -1265,7 +1266,7 @@ sale como defecto. Si no, una función rota se leería como «no tiene permiso»
 - **La placa de una foto del VIDEO pierde el último carácter** (13-nov): el
   video llega en YUV 4:2:0, con el color a media resolución, y la mancha
   amarilla sale un poco más chica. Con las esquinas justas el lector del taller
-  leyó «JRK24»; con las esquinas 1,25 × 1,12 más afuera, «JRK248» (0,988).
+  leyó cinco de los seis; con las esquinas 1,25 × 1,12 más afuera, los seis (0,988).
   `lector-de-placa.js` prueba márgenes solo si la primera lectura no es segura.
 - **En el carro del taller, la placa, la parrilla y los faros paran el dedo**
   (allá no se pintan): tocar el centro del bómper delantero no marcaba nada.
