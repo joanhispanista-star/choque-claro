@@ -8,8 +8,8 @@
 //
 // Un carro nuevo pasa por tres vistas (los datos, las fechas, el color) y se guarda al final: un
 // carro a medias no sale en la portada. Cambiar algo después abre solo esa vista y guarda ahí.
-import { abiertaDesdeInicio, esIOS } from './instalacion.js';
-import { armarIcs, eventosDelCarro } from './calendario-ics.js';
+import { abiertaDesdeInicio, esAndroid, esIOS } from './instalacion.js';
+import { armarIcs, enlacesDeGoogle, eventosDelCarro, notaDelCalendario } from './calendario-ics.js';
 import {
   COLORES,
   COLOR_POR_DEFECTO,
@@ -571,6 +571,7 @@ export function iniciarPantallaMiCarro(raiz, { miCarro, ventana = globalThis }) 
     if (!carro) return empezarNuevo();
     for (const id of ['#mc-km-formulario', '#mc-borrar-seguro', '#mc-copia-seguro']) $(id).hidden = true;
     aviso('mc-calendario-nota', '');
+    pintarEnlaces([]);
     aviso('mc-copia-estado', '');
     pintarEstado(carro);
     mostrarVista('estado');
@@ -641,29 +642,50 @@ export function iniciarPantallaMiCarro(raiz, { miCarro, ventana = globalThis }) 
     }
   }
 
-  // El calendario: un archivo .ics con las fechas por venir, cada una con dos avisos. Desde el ícono
-  // del iPhone no se puede bajar un archivo: se entrega por la hoja de compartir.
-  $('#mc-calendario').addEventListener('click', async () => {
+  // El calendario: un archivo .ics con las fechas por venir. En Android, un enlace de Google Calendar
+  // por fecha, y el archivo queda de segundo para quien use otro calendario (calendario-ics.js).
+  $('#mc-calendario').addEventListener('click', () => {
     const carro = miCarro.actual();
     if (!carro) return;
+    const enlaces = esAndroid(ventana.navigator) ? enlacesDeGoogle(carro) : [];
+    pintarEnlaces(enlaces);
+    if (enlaces.length) aviso('mc-calendario-nota', notaDelCalendario(eventosDelCarro(carro), 'enlaces'));
+    else entregarCalendario(carro);
+  });
+
+  function pintarEnlaces(enlaces) {
+    const caja = $('#mc-calendario-enlaces');
+    caja.hidden = !enlaces.length;
+    caja.replaceChildren(
+      ...enlaces.map(({ texto, href }) => {
+        const enlace = el('a', 'boton boton-suave', texto);
+        Object.assign(enlace, { href, target: '_blank', rel: 'noopener' });
+        return enlace;
+      }),
+    );
+    if (!enlaces.length) return;
+    const archivo = el('button', 'boton boton-claro', 'Uso otro calendario: bajar el archivo');
+    archivo.type = 'button';
+    archivo.addEventListener('click', () => entregarCalendario(miCarro.actual()));
+    caja.append(archivo);
+  }
+
+  // Desde el ícono del iPhone no se puede bajar un archivo: se entrega por la hoja de compartir.
+  async function entregarCalendario(carro) {
     const ahora = new Date();
-    const { eventos, fuera } = eventosDelCarro(carro, ahora);
-    if (!eventos.length) {
-      aviso('mc-calendario-nota', fuera.length ? `No hay fechas por venir para el calendario (${fuera.join('; ')}).` : 'No hay fechas por venir para el calendario: pon primero las fechas de tu carro.');
+    const deCarro = eventosDelCarro(carro, ahora);
+    if (!deCarro.eventos.length) {
+      aviso('mc-calendario-nota', notaDelCalendario(deCarro));
       return;
     }
-    const archivo = new File([armarIcs(eventos, ahora)], nombreDelArchivo(carro, 'ics'), { type: 'text/calendar' });
-    const ios = esIOS(ventana.navigator);
-    const partes = [`${eventos.length === 1 ? 'Va 1 fecha' : `Van ${eventos.length} fechas`}, cada una con aviso 15 días antes y el día anterior, a las 9 de la mañana.`];
-    if (fuera.length) partes.push(`No van: ${fuera.join('; ')}.`);
-    partes.push(ios ? 'Abre el archivo en tu iPhone: el calendario te pregunta si las agregas.' : 'Abre el archivo que se bajó: el calendario te pregunta si las agregas.');
-    aviso('mc-calendario-nota', partes.join(' '));
+    const archivo = new File([armarIcs(deCarro.eventos, ahora)], nombreDelArchivo(carro, 'ics'), { type: 'text/calendar' });
     try {
-      await entregarArchivo(archivo, { ventana, compartir: ios && abiertaDesdeInicio(ventana) });
+      const como = await entregarArchivo(archivo, { ventana, compartir: esIOS(ventana.navigator) && abiertaDesdeInicio(ventana) });
+      aviso('mc-calendario-nota', notaDelCalendario(deCarro, como));
     } catch (error) {
       aviso('mc-calendario-nota', `No se pudo armar el archivo del calendario (${detalle(error)}).`);
     }
-  });
+  }
 
   $('#mc-km').addEventListener('click', () => {
     const carro = miCarro.actual();

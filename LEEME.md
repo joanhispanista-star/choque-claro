@@ -13,7 +13,7 @@ repositorio**, que es público: ver `.gitignore`.
 
 - `npm run dev` → <http://127.0.0.1:8320/>. Desde una sesión de Claude: la
   entrada `siniestros` de `PLAZA/.claude/launch.json`.
-- `npm test` → 521 pruebas en Node (2-dic), sin internet (51 vienen del Taller con lo
+- `npm test` → 530 pruebas en Node (26-dic), sin internet (51 vienen del Taller con lo
   que se copió de allá; 16 corren la base de las cuentas en un Postgres dentro
   de Node, con PGlite).
 - **En el celular hace falta https**: por la IP del Wi-Fi (`npm run celular`,
@@ -546,10 +546,14 @@ carro de la persona, registrado una vez, antes del choque:
   menos, en rojo si venció) y el aceite. Si algo venció, la foto sale empolvada,
   también en la portada, que dice lo más urgente («El seguro venció hace 23
   días»).
-- **El calendario**: un archivo .ics con las fechas por venir, cada una con dos
-  avisos (15 días antes y el día anterior, a las 9 de la mañana). Lo vencido no
-  va, y la nota lo dice. Desde el ícono del iPhone no se puede bajar un archivo:
-  ahí sale por la hoja de compartir.
+- **El calendario**: cada fecha por venir queda en dos días del calendario, el
+  aviso (15 días antes, o mañana si ya falta menos) y el día en que se cumple: así
+  se ve aunque el calendario bote la alarma (ver «Trampas»). En el iPhone y en el
+  computador va en un archivo .ics; desde el ícono del iPhone no se puede bajar un
+  archivo y sale por la hoja de compartir. En Android, un botón por fecha abre
+  Google Calendar con el aviso escrito, y el archivo queda de segundo para quien
+  use otro calendario. Lo vencido, lo que se vence hoy y el aceite anotado solo por
+  kilómetros no van, y la nota lo dice.
 - **El aceite**: el último cambio con lo que dice el sticker del vidrio (el
   próximo en kilómetros o en fecha), los anteriores, y lo que dice el manual,
   escrito por la persona. Con el kilometraje que anota, «Su estado» dice cuánto
@@ -713,6 +717,16 @@ los 142 archivos idénticos a lo sellado. Contra el sitio publicado pasó el
 recorrido entero de «Mi carro» (69 de 69: el de arriba, más la versión servida y
 el service worker listo, con cada archivo comprobado por su huella).
 
+**El aviso del calendario como un día propio (26-dic), SIN PUBLICAR todavía**: en
+el Chrome sin ventana, 34 de 34, con el teléfono de cada caso (iPhone, iPhone desde
+el ícono, Android a 412 y a 360 px) pasado a la pantalla en su `ventana`, sin
+disfrazar el navegador, y el computador a 1440 px. El .ics que se baja trae dos
+eventos por fecha con una alarma cada uno; cancelar la hoja de compartir no deja
+dicho que las fechas quedaron; los enlaces solo salen en Android, van sin la placa y
+se borran al volver de cambiar las fechas. Con datos inventados, el enlace llega a la
+entrada de Google con el aviso completo. **Ningún teléfono de verdad lo ha abierto**
+(puntos 39 y 42).
+
 **NO probado en un celular todavía.** GitHub Pages está encendido desde el
 13-nov (todos los archivos llegan, el motor del lector con `application/wasm`).
 Ver «Lo que falta probar en el iPhone».
@@ -854,16 +868,23 @@ Lo de «Mi carro» (M1, 2-dic):
 38. **El 3D del color**: ¿cuánto tarda en armarse (en el PC, 2 s sin tarjeta de
     video)? ¿Gira con el dedo sin mover la página? Al cambiar el color, ¿cambia?
     ¿La foto de la portada se ve nítida?
-39. **El calendario desde el ícono**: «Ponerlo en mi calendario» abre la hoja de
-    compartir; ¿sale Calendario? ¿Entran las fechas con sus dos avisos (15 días
-    antes y el día anterior, a las 9 a. m.)? Desde Safari: ¿abre el archivo y
-    pregunta si las agrega?
+39. **El calendario**: desde el ícono, «Ponerlo en mi calendario» abre la hoja de
+    compartir; ¿sale Calendario? Desde Safari: ¿abre el archivo y pregunta si las
+    agrega? En los dos: ¿cada fecha queda en dos días (el aviso, 15 días antes, y el
+    día en que se cumple)? ¿Con alarma a las 9 a. m.?
 40. **La copia**: guardarla en Archivos desde la hoja de compartir, borrar el
     carro y abrirla con «Abrir una copia»: ¿vuelve con sus fechas y su aceite, y
     la foto se rehace? Mandarla por WhatsApp a otro teléfono y abrirla allá.
 41. **El día del choque**: empezar un reporte y llegar al paso 5: ¿el carro A ya
     tiene la placa y la línea, sin esperar? Con «No iba en este carro», ¿se vacía
     y no vuelve?
+
+Y en un Android (sirve uno prestado, 5 minutos), que va por otro camino:
+
+42. **El calendario en Android**: «Ponerlo en mi calendario» muestra un botón por
+    fecha. Al tocar uno, ¿abre Google Calendar con el aviso escrito, a las 9 a. m.
+    del día que dice el botón? ¿Qué alarma trae al guardarlo? Y «Uso otro
+    calendario: bajar el archivo», ¿con qué lo abre?
 
 ## Lo que la pantalla nunca afirma
 
@@ -886,7 +907,10 @@ Lo de «Mi carro» (M1, 2-dic):
   está escrito en la misma pantalla.
 - El clima es de un **modelo**, no de una estación al lado de la vía.
 - Para analizar, el punto se consulta en Overpass y Open-Meteo y el mapa se
-  descarga de OpenStreetMap: la pantalla lo dice. Nada más sale del teléfono.
+  descarga de OpenStreetMap: la pantalla lo dice. En Android, los botones del
+  calendario le mandan a Google el nombre del carro y la fecha, sin la placa, y la
+  nota lo dice encima de ellos. Nada más sale del teléfono sin que la persona lo
+  comparta.
 - **La huella no lo prueba todo.** Deja ver si una foto o un dato cambió
   después de tomarse, pero mientras la cadena viva solo en el teléfono, alguien
   con el teléfono podría rehacerla entera. Para que valga contra eso, la última
@@ -918,6 +942,8 @@ Lo de «Mi carro» (M1, 2-dic):
 - **«Mi carro» no consulta el RUNT ni sabe si el SOAT se pagó**: las fechas son
   las que escribió la persona, y «Su estado» lo dice. La fecha de la primera
   tecnomecánica no se calcula: se da la regla con su ley y el enlace al RUNT.
+- **«Mi carro» no promete que el calendario suene**: eso lo decide el calendario de
+  cada quien. Dice que el aviso se ve ahí.
 - **La app no recomienda un aceite**: lo del manual lo escribió la persona, y así
   sale («Lo escribiste tú»).
 - **El carro en 3D de «Mi carro» es la forma de su carrocería con las medidas de
@@ -992,7 +1018,7 @@ sale como defecto. Si no, una función rota se leería como «no tiene permiso»
 | `js/pantalla-inicio.js` | La portada: el 123 que deja detrás a los heridos, la versión nueva y la tarjeta de «Mi carro» (su foto, su nombre, su placa y lo más urgente). |
 | `js/mi-carro.js` | **Puro.** «Mi carro»: limpiar lo que escribe la persona (placa, línea, fechas, color, aceite, manual), el estado de cada fecha y del aceite, lo más urgente para la portada, la copia en .json y llenar el carro A del paso 5. |
 | `js/mi-carro-bd.js` | Su base en IndexedDB, aparte de los reportes (`choque-claro-mi-carro`), con la conexión que se rehace de `conexion-bd.js` (iOS la cierra por detrás). Avisa a las pantallas cuando el carro cambia. |
-| `js/calendario-ics.js` | **Puro.** El .ics (RFC 5545): eventos de día entero con dos avisos, líneas plegadas a 75 bytes y CRLF. |
+| `js/calendario-ics.js` | **Puro.** Las fechas al calendario: qué días van (el aviso y el día), el .ics (RFC 5545: una alarma por evento, líneas plegadas a 75 bytes y CRLF), los enlaces de Google Calendar para Android y lo que dice la nota. |
 | `js/visor-mi-carro.js` | El 3D de «Mi carro» (el carro nuevo de `js/generico/` con la luz y la pose del boceto) y su foto en PNG. Se baja solo al registrar o cambiar el color: la portada no lo carga. |
 | `js/pantalla-mi-carro.js` | Las pantallas de «Mi carro»: registrarlo en tres pasos, su estado, el calendario, el kilometraje, la copia y borrarlo. |
 | `js/pantalla-aceite.js` | «Aceite»: el último cambio, los anteriores y lo que dice el manual. |
@@ -1316,6 +1342,12 @@ sale como defecto. Si no, una función rota se leería como «no tiene permiso»
   (2-dic): sin `preserveDrawingBuffer`, en la tarea siguiente el lienzo puede
   estar en blanco. `visor-mi-carro.js` pinta a 960×608, copia a un canvas 2D y
   vuelve al tamaño de la pantalla sin que se vea ese cuadro.
+- **La alarma de un .ics puede no llegar** (26-dic): hay reportes de que Google
+  Calendar bota las del archivo que importa, y Outlook usa la primera de cada evento
+  e ignora las demás (lo documenta Microsoft: [MS-STANOICAL], V0068). «Mi carro» se
+  publicó el 3-dic con un solo evento por papel y dos alarmas adentro: sin ellas se
+  veía solo el día en que ya se venció. Lo que tiene que verse va como un evento
+  propio, y cada evento lleva una sola alarma.
 
 ## Licencias de terceros
 

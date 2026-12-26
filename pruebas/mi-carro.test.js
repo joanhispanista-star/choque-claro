@@ -33,6 +33,7 @@ import {
   paraRespaldo,
   revisarPlaca,
   sinMiCarro,
+  sumarDias,
   ultimoCambio,
 } from '../js/mi-carro.js';
 import { carroNuevo, carrosDelReporte, debeLeerLaPlaca, estadoDeLaPlaca, resumenDelCarro } from '../js/carros.js';
@@ -77,6 +78,7 @@ test('los días entre dos fechas y el día siguiente cruzan meses, años y bisie
   assert.equal(diasEntre('2026-11-25', '2026-11-09'), -16);
   assert.equal(diaSiguiente('2026-12-31'), '2027-01-01');
   assert.equal(diaSiguiente('2028-02-28'), '2028-02-29');
+  assert.equal(sumarDias('2027-01-05', -15), '2026-12-21');
 });
 
 test('las fechas se escriben como en el boceto, y los kilómetros con punto de miles', () => {

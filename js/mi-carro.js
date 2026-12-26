@@ -83,10 +83,12 @@ export function diasEntre(desde, hasta) {
   return Math.round(diaDe(hasta) - diaDe(desde));
 }
 
-export function diaSiguiente(ymd) {
-  const f = new Date((diaDe(ymd) + 1) * 86400000);
+export function sumarDias(ymd, dias) {
+  const f = new Date((diaDe(ymd) + dias) * 86400000);
   return `${f.getUTCFullYear()}-${dos(f.getUTCMonth() + 1)}-${dos(f.getUTCDate())}`;
 }
+
+export const diaSiguiente = (ymd) => sumarDias(ymd, 1);
 
 // «18 dic. 2026», como en el boceto.
 export function fechaCorta(ymd) {
